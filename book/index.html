@@ -83,7 +83,7 @@
         <!-- Step 2: Service -->
         <section class="bk-step" data-step="2" aria-label="Step 2: Choose service">
           <h2>Choose Your <em>Service</em></h2>
-          <p class="bk-sub">Tap a package and the diagram shows exactly what gets detailed.</p>
+          <p class="bk-sub">Tap a package and the view above shows exactly what gets detailed.</p>
           <div class="bk-opts">
             <label class="bk-opt">
               <input type="radio" name="service" value="full">
@@ -251,16 +251,7 @@
           <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35"/><path d="M26 41 L36 51 L55 30"/></svg>
         </div>
         <h2>Request <em>Received</em></h2>
-        <div class="bk-drive" aria-hidden="true">
-          <svg viewBox="0 0 640 290">
-            <path class="car-body" d="M40 210 C55 185 90 175 140 168 L205 118 C225 100 255 92 295 92 L385 92 C425 92 455 108 485 138 L540 158 C575 168 600 182 602 202 L600 218 C598 228 588 232 572 232 L540 232 A52 52 0 0 0 436 232 L210 232 A52 52 0 0 0 106 232 L62 232 C46 232 36 224 40 210 Z"/>
-            <path class="car-glass" d="M228 124 L268 106 L318 106 L318 150 L200 155 Z"/>
-            <path class="car-glass" d="M332 106 L388 106 C416 106 442 121 462 144 L332 150 Z"/>
-            <circle class="car-wheel" cx="158" cy="232" r="37"/><circle class="car-hub" cx="158" cy="232" r="17"/>
-            <circle class="car-wheel" cx="488" cy="232" r="37"/><circle class="car-hub" cx="488" cy="232" r="17"/>
-            <line class="ground-line" x1="20" y1="272" x2="620" y2="272"/>
-          </svg>
-        </div>
+        <div class="bk-drive" aria-hidden="true"><div class="bk-drive-img"></div></div>
         <p>Thanks — your booking request is in. Jack's Detailing will confirm your appointment shortly. Need us sooner? Call or text <a href="tel:+13158540331">315-854-0331</a>.</p>
         <a class="bk-btn back" href="/">Back to Home</a>
       </div>
@@ -270,84 +261,53 @@
     <aside class="bk-side" aria-label="Your booking summary">
       <p class="bk-side-label">Your Detail</p>
       <div class="bk-car-stage" id="carStage" data-vehicle="car" data-fx="">
-        <svg viewBox="0 0 640 300" role="img" aria-label="Animated diagram of your vehicle showing the selected service">
-          <g class="car-idle">
-            <!-- Sedan -->
-            <g class="car-group-sedan">
-              <path class="car-body" d="M40 210 C55 185 90 175 140 168 L205 118 C225 100 255 92 295 92 L385 92 C425 92 455 108 485 138 L540 158 C575 168 600 182 602 202 L600 218 C598 228 588 232 572 232 L540 232 A52 52 0 0 0 436 232 L210 232 A52 52 0 0 0 106 232 L62 232 C46 232 36 224 40 210 Z"/>
-              <path class="car-glass" d="M228 124 L268 106 L318 106 L318 150 L200 155 Z"/>
-              <path class="car-glass" d="M332 106 L388 106 C416 106 442 121 462 144 L332 150 Z"/>
-              <path class="car-seat" d="M262 150 L262 122 q0-8 9-8 q9 0 9 8 L280 150 Z M300 150 L300 122 q0-8 9-8 q9 0 9 8 L318 150 Z"/>
-              <path class="car-seat" d="M368 150 L368 122 q0-8 9-8 q9 0 9 8 L386 150 Z M404 150 L404 124 q0-8 9-8 q9 0 9 8 L422 150 Z"/>
-              <path class="car-trim" d="M325 158 L325 224 M205 160 L205 224 M120 176 L560 176"/>
-              <path class="car-trim" d="M282 168 h26 M392 168 h26"/>
-              <ellipse class="car-light" cx="588" cy="196" rx="13" ry="6"/>
-              <ellipse class="car-light" cx="52" cy="198" rx="9" ry="5" opacity=".7"/>
-            </g>
-            <!-- Truck / SUV -->
-            <g class="car-group-suv">
-              <path class="car-body" d="M42 214 C46 192 66 180 104 174 L148 106 C158 88 178 79 206 79 L448 79 C478 79 498 92 514 122 L562 148 C590 160 602 178 600 204 L598 220 C596 229 586 233 570 233 L540 233 A52 52 0 0 0 436 233 L210 233 A52 52 0 0 0 106 233 L64 233 C48 233 39 226 42 214 Z"/>
-              <path class="car-glass" d="M172 118 L196 94 L262 94 L262 156 L150 162 Z"/>
-              <path class="car-glass" d="M276 94 L356 94 L356 156 L276 156 Z"/>
-              <path class="car-glass" d="M370 94 L442 94 C466 94 484 106 498 130 L514 152 L370 156 Z"/>
-              <path class="car-seat" d="M206 156 L206 122 q0-8 9-8 q9 0 9 8 L224 156 Z M300 156 L300 122 q0-8 9-8 q9 0 9 8 L318 156 Z M404 156 L404 122 q0-8 9-8 q9 0 9 8 L422 156 Z"/>
-              <path class="car-trim" d="M268 162 L268 226 M362 162 L362 226 M104 178 L566 178"/>
-              <path class="car-trim" d="M222 170 h26 M312 170 h26 M416 170 h26"/>
-              <ellipse class="car-light" cx="586" cy="192" rx="13" ry="7"/>
-              <ellipse class="car-light" cx="54" cy="196" rx="9" ry="6" opacity=".7"/>
-            </g>
-
-            <!-- Interior effect -->
-            <g class="fx fx-interior">
-              <ellipse class="cabin-glow" cx="330" cy="128" rx="150" ry="42"/>
-              <path class="sparkle" d="M258 108 l3.5 9 9 3.5 -9 3.5 -3.5 9 -3.5 -9 -9 -3.5 9 -3.5 Z"/>
-              <path class="sparkle s2" d="M338 96 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
-              <path class="sparkle s3" d="M412 112 l3.5 9 9 3.5 -9 3.5 -3.5 9 -3.5 -9 -9 -3.5 9 -3.5 Z"/>
-              <path class="sparkle s4" d="M300 136 l2.6 7 7 2.6 -7 2.6 -2.6 7 -2.6 -7 -7 -2.6 7 -2.6 Z"/>
-            </g>
-            <!-- Exterior effect -->
-            <g class="fx fx-exterior">
-              <clipPath id="bodyClip"><rect x="30" y="70" width="585" height="168" rx="30"/></clipPath>
-              <g clip-path="url(#bodyClip)"><rect class="shine-sweep" x="60" y="60" width="90" height="200"/></g>
-              <circle class="bubble" cx="150" cy="196" r="11"/><circle class="bubble b2" cx="240" cy="206" r="8"/>
-              <circle class="bubble b3" cx="345" cy="198" r="13"/><circle class="bubble b4" cx="455" cy="208" r="9"/>
-              <circle class="bubble b5" cx="535" cy="196" r="11"/><circle class="bubble b6" cx="300" cy="212" r="7"/>
-            </g>
-            <!-- Ceramic effect -->
-            <g class="fx fx-ceramic">
-              <path class="shield-line" d="M32 208 C46 176 84 164 138 156 L200 104 C222 84 256 76 296 76 L388 76 C432 76 464 94 496 126 L546 147 C584 158 610 176 612 202 L610 222 C608 236 594 242 572 242 L540 242 A60 60 0 0 0 428 242 L218 242 A60 60 0 0 0 98 242 L60 242 C42 242 29 228 32 208 Z"/>
-              <circle class="bead" cx="180" cy="162" r="4.5"/><circle class="bead d2" cx="330" cy="86" r="4"/>
-              <circle class="bead d3" cx="470" cy="140" r="4.5"/><circle class="bead d4" cx="545" cy="162" r="4"/>
-              <circle class="bead d2" cx="255" cy="104" r="3.6"/>
-            </g>
-            <!-- Glass effect -->
-            <g class="fx fx-glass">
-              <circle class="bead" cx="262" cy="122" r="4"/><circle class="bead d2" cx="318" cy="112" r="3.4"/>
-              <circle class="bead d3" cx="392" cy="124" r="4"/><circle class="bead d4" cx="440" cy="136" r="3.4"/>
-              <circle class="bead d2" cx="214" cy="140" r="3.2"/>
-            </g>
-            <!-- Stain effect -->
-            <g class="fx fx-stain">
-              <ellipse class="stain-spot" cx="271" cy="138" rx="9" ry="7"/>
-              <ellipse class="stain-spot" cx="377" cy="140" rx="10" ry="7"/>
-              <ellipse class="stain-spot" cx="413" cy="136" rx="7" ry="6"/>
-            </g>
-            <!-- Mobile effect -->
-            <g class="fx fx-mobile">
-              <g class="pin">
-                <path d="M320 8 C306 8 296 18 296 31 C296 47 320 66 320 66 C320 66 344 47 344 31 C344 18 334 8 320 8 Z" fill="#c8a97a"/>
-                <circle cx="320" cy="31" r="9" fill="#1e130a"/>
-              </g>
-            </g>
-
-            <circle class="car-wheel" cx="158" cy="233" r="37"/><circle class="car-hub" cx="158" cy="233" r="17"/>
-            <path class="car-hub" d="M158 218 v30 M143 233 h30"/>
-            <circle class="car-wheel" cx="488" cy="233" r="37"/><circle class="car-hub" cx="488" cy="233" r="17"/>
-            <path class="car-hub" d="M488 218 v30 M473 233 h30"/>
-          </g>
-          <line class="ground-line" x1="16" y1="274" x2="624" y2="274"/>
-          <g class="fx fx-mobile"><line class="road-dash" x1="30" y1="288" x2="610" y2="288"/></g>
-        </svg>
+        <div class="bk-car-visual" role="img" aria-label="Top-down view of your vehicle; the selected service highlights what is included">
+          <div class="bk-car-photo photo-sedan" aria-hidden="true"></div>
+          <div class="bk-car-photo photo-suv" aria-hidden="true"></div>
+          <div class="fx fx-interior" aria-hidden="true">
+            <span class="cabin-glow"></span>
+            <span class="sparkle" style="left:34%;top:33%"></span>
+            <span class="sparkle s2" style="left:58%;top:42%"></span>
+            <span class="sparkle s3" style="left:42%;top:55%"></span>
+            <span class="sparkle s4" style="left:63%;top:62%"></span>
+          </div>
+          <div class="fx fx-exterior" aria-hidden="true">
+            <span class="shine-sweep"></span>
+            <span class="drop" style="left:38%;top:12%"></span>
+            <span class="drop d2" style="left:60%;top:18%"></span>
+            <span class="drop d3" style="left:47%;top:47%"></span>
+            <span class="drop d4" style="left:64%;top:58%"></span>
+            <span class="drop d2" style="left:40%;top:86%"></span>
+            <span class="drop d3" style="left:58%;top:91%"></span>
+          </div>
+          <div class="fx fx-ceramic" aria-hidden="true">
+            <span class="shield-line"></span>
+            <span class="bead" style="left:36%;top:10%"></span>
+            <span class="bead d2" style="left:62%;top:22%"></span>
+            <span class="bead d3" style="left:44%;top:50%"></span>
+            <span class="bead d4" style="left:60%;top:74%"></span>
+            <span class="bead d2" style="left:42%;top:90%"></span>
+          </div>
+          <div class="fx fx-glass" aria-hidden="true">
+            <span class="glass-zone gz-windshield"></span>
+            <span class="glass-zone gz-roof"></span>
+            <span class="glass-zone gz-rear"></span>
+            <span class="bead" style="left:40%;top:31%"></span>
+            <span class="bead d2" style="left:60%;top:34%"></span>
+            <span class="bead d3" style="left:48%;top:52%"></span>
+            <span class="bead d4" style="left:58%;top:76%"></span>
+          </div>
+          <div class="fx fx-stain" aria-hidden="true">
+            <span class="stain-spot" style="left:36%;top:44%"></span>
+            <span class="stain-spot" style="left:58%;top:48%"></span>
+            <span class="stain-spot" style="left:46%;top:60%"></span>
+          </div>
+          <div class="fx fx-mobile" aria-hidden="true">
+            <span class="pin-ring"></span>
+            <svg class="pin" viewBox="0 0 48 60"><path d="M24 2 C12 2 3 11 3 22 C3 38 24 58 24 58 C24 58 45 38 45 22 C45 11 36 2 24 2 Z" fill="#c8a97a"/><circle cx="24" cy="22" r="8" fill="#1e130a"/></svg>
+          </div>
+          <div class="bk-car-vignette" aria-hidden="true"></div>
+        </div>
         <p class="bk-car-caption" id="carCaption" aria-live="polite">Car / sedan selected. Pick a service and watch what's included light up.</p>
         <div class="bk-callouts" id="carCallouts" aria-hidden="true"></div>
       </div>
