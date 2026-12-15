@@ -196,7 +196,6 @@ function submit(){
     subject: 'New booking request — ' + SERVICES[state.service].name + ' — ' + fieldValue('bkName'),
     from_name: "Jack's Detailing Website",
     replyto: fieldValue('bkEmail'),
-    ccemail: 'productions@jdmeyersjr.com',
     botcheck: document.getElementById('bkBotcheck').checked,
     'Customer name': fieldValue('bkName'),
     'Phone': fieldValue('bkPhone'),
