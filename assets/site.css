@@ -343,9 +343,6 @@
     .service-card:hover { background: var(--off-white); }
     .service-card:hover::before { width: 100%; }
 
-    .service-icon { width: 22px; height: 22px; margin-bottom: 0.85rem; display: block; color: var(--mid); }
-    .service-icon svg { width: 22px; height: 22px; }
-
     .service-name {
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 700;
@@ -404,71 +401,6 @@
       margin-top: 0.25rem;
     }
 
-    /* ── GALLERY ── */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: 160px 160px;
-      gap: 5px;
-    }
-
-    .gallery-cell {
-      background: var(--light);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gallery-cell:first-child { grid-row: span 2; }
-
-    .gallery-cell-inner { text-align: center; color: var(--mid); }
-    .gallery-cell-inner .icon { font-size: 1.4rem; opacity: 0.35; }
-    .gallery-cell-inner p {
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-top: 0.4rem;
-      opacity: 0.45;
-    }
-
-    /* ── CONTACT ── */
-    .contact {
-      background: var(--off-white);
-      padding: 3.5rem 2rem;
-      text-align: center;
-    }
-
-    .contact .section-title { margin-bottom: 0.75rem; }
-
-    .contact-sub {
-      font-size: 0.88rem;
-      color: var(--mid);
-      max-width: 40ch;
-      margin: 0 auto 1.75rem;
-      line-height: 1.65;
-    }
-
-    .contact-ig {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      background: var(--brown);
-      color: var(--white);
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.85rem 2rem;
-      text-decoration: none;
-      border-radius: 2px;
-      transition: background 0.2s, transform 0.15s;
-    }
-
-    .contact-ig:hover { background: var(--dark); transform: translateY(-2px); }
-    .contact-ig svg { width: 16px; height: 16px; fill: currentColor; }
-
     /* ── FOOTER ── */
     footer {
       background: var(--black);
@@ -497,11 +429,6 @@
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(16px); }
       to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 0.07; }
     }
 
     /* ── MOBILE ── */
@@ -564,17 +491,8 @@
       .about-stats { gap: 1.5rem; }
       .stat-num { font-size: 1.8rem; }
 
-      /* Gallery — 2 col, fixed rows */
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: 130px 130px 130px;
-      }
-      .gallery-cell:first-child { grid-row: span 1; }
-
       /* Sections */
       .section { padding: 2.75rem 1.25rem; }
-      .contact { padding: 2.75rem 1.25rem; }
-      .contact-ig { width: 100%; justify-content: center; }
 
       /* Footer */
       footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.25rem; }
@@ -667,8 +585,6 @@
     align-items: flex-start;
     gap: 0.75rem;
   }
-
-  .addon-icon { width: 20px; height: 20px; flex-shrink: 0; margin-top: 0.1rem; color: var(--mid); }
 
   .addon-info { flex: 1; }
 
@@ -1002,7 +918,6 @@ nav{background:rgba(18,11,5,.96);border-bottom:1px solid rgba(200,169,122,.35);b
 .services-grid,.addons-grid,.reviews-grid{background:#b3a189;border-color:#b3a189;box-shadow:0 18px 44px rgba(30,19,10,.16)}
 .service-card{background:#fffdf9;border-top:3px solid transparent}
 .service-card:hover{background:#f1e7d7;border-top-color:var(--accent)}
-.service-icon{color:var(--tan-dark)}
 .service-card--premium{background:linear-gradient(160deg,#2a1a0c,#160d06 78%)}
 .service-card--premium:hover{background:linear-gradient(160deg,#33200f,#1b1007 78%)}
 .service-card--premium .service-name{color:var(--off-white)}
@@ -1011,19 +926,12 @@ nav{background:rgba(18,11,5,.96);border-bottom:1px solid rgba(200,169,122,.35);b
 .service-card--premium .card-link{color:var(--accent)}
 .service-badge{background:var(--accent);color:var(--brown)}
 .addon-card{background:#fffdf9}
-.addon-icon{color:var(--tan-dark)}
 .vehicle-toggle{border-color:var(--brown);box-shadow:0 8px 22px rgba(30,19,10,.14)}
 .toggle-btn{background:var(--off-white);color:#5d4c3a}
 .toggle-btn.active{background:var(--brown);color:var(--accent)}
 /* Dark about/contact/CTA bands */
 .about{background:linear-gradient(160deg,#241708,#0f0b08 78%)}
 .about-body{color:rgba(242,237,232,.78)}
-.contact{background:linear-gradient(160deg,#2a1a0c,#120b05 78%);color:var(--off-white)}
-.contact .section-label{color:var(--accent)}
-.contact .section-title{color:var(--off-white)}
-.contact-sub{color:rgba(242,237,232,.78)}
-.contact .btn-secondary{color:var(--off-white);border-color:rgba(242,237,232,.55)}
-.contact .btn-secondary:hover{background:var(--off-white);color:var(--brown)}
 .cta-band{background:linear-gradient(160deg,#241708,#0f0b08 78%);border-top:3px solid var(--accent)}
 .cta-band p{color:rgba(242,237,232,.75)}
 /* Reviews + gallery */
@@ -1032,7 +940,7 @@ nav{background:rgba(18,11,5,.96);border-bottom:1px solid rgba(200,169,122,.35);b
 .review-card:hover{background:#f1e7d7}
 .review-stars{color:#a37f47}
 .review-text{color:#5d4c3a}
-.gallery-cell,.g-cell{background:var(--brown)}
+.g-cell{background:var(--brown)}
 .ba-img img,.g-cell img,.home-gallery img{filter:saturate(1.05) contrast(1.04)}
 .split-photo img{border:1px solid rgba(30,19,10,.35);box-shadow:0 22px 48px rgba(30,19,10,.28)}
 /* Dark price box + prose/FAQ accents */
@@ -1061,3 +969,79 @@ footer a{color:rgba(242,237,232,.58)}
 .page-hero .btn-primary{background:var(--accent);color:var(--brown)}
 .page-hero .btn-primary:hover{background:var(--off-white)}
 .page-hero .btn-ghost{color:rgba(242,237,232,.88);border-bottom-color:var(--accent)}
+
+/* ── Layout audit cleanup (2026-12-14) ──
+   Container rhythm, orphan-grid fixes, tap targets, focus states. */
+img{max-width:100%}
+section[id]{scroll-margin-top:72px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+/* Consistent content width (backgrounds stay full-bleed) */
+.section,.page-hero,.about,.cta-band,footer{padding-left:max(2rem,calc((100vw - 1216px)/2));padding-right:max(2rem,calc((100vw - 1216px)/2))}
+nav{padding-left:max(2rem,calc((100vw - 1216px)/2));padding-right:max(2rem,calc((100vw - 1216px)/2));min-height:56px;padding-top:.55rem;padding-bottom:.55rem}
+.hero-text{padding-left:max(3rem,calc((100vw - 1216px)/2))}
+/* Nav tap targets + intermediate widths */
+.nav-links a{display:inline-block;padding:.65rem 0}
+.nav-links a.nav-cta{padding:.6rem 1.1rem}
+.nav-hamburger{width:44px;height:44px;align-items:center;justify-content:center;padding:10px;margin:-6px -10px -6px 0}
+.mobile-menu{top:56px}
+.mobile-menu a{padding:1rem 0}
+@media(max-width:1024px){.nav-links{gap:1.15rem}.nav-links a{font-size:.72rem}}
+/* Hero: cap height so short content doesn't float in empty space */
+.hero{min-height:min(88vh,780px)}
+.btn-ghost{padding:.8rem .25rem}
+.page-hero .btn-ghost{color:rgba(242,237,232,.9);border-bottom-color:var(--accent)}
+.page-hero .btn-ghost:hover{color:var(--accent)}
+/* Services: 4 cards belong in 4 columns (was 3 + empty tan footprint) */
+.services-grid{grid-template-columns:repeat(4,1fr)}
+.service-card--premium .service-name{padding-right:4.6rem}
+@media(max-width:1100px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+/* Tap targets */
+.toggle-btn{padding:.72rem 1.4rem;min-height:44px}
+.card-link{padding:.45rem 0}
+.faq summary{padding:.3rem 0}
+.breadcrumb a{padding:.4rem 0;display:inline-block}
+.footer-nav a{padding:.4rem 0}
+.lb-close{width:44px;height:44px}
+.lb-prev,.lb-next{min-width:48px;min-height:64px}
+.g-clickable:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* Spacing rhythm after grids */
+.ba-grid+.gallery-sub-label{margin-top:2.25rem}
+.g-grid+.prose,.reviews-grid+.prose{margin-top:1.5rem}
+.section>.btn-primary{margin:1.25rem 0}
+.prose,.footer-contact,.cta-band p{overflow-wrap:break-word}
+.about-stats{flex-wrap:wrap}
+.split-photo img{aspect-ratio:1;object-fit:cover}
+.price-box .row{gap:1rem}
+.price-box .amt{white-space:nowrap}
+.home-gallery img{height:auto}
+@media(max-width:900px){
+  .split-photo{max-width:520px}
+  .home-gallery{grid-template-columns:repeat(2,1fr)}
+  .home-gallery img:last-child{grid-column:span 2;aspect-ratio:2/1;object-fit:cover}
+  footer{flex-direction:column;align-items:center;text-align:center}
+  .footer-contact{text-align:center}
+}
+@media(max-width:768px){
+  .section,.page-hero,.about,.cta-band,footer{padding-left:1.25rem;padding-right:1.25rem}
+  nav{padding-left:1.25rem;padding-right:1.25rem}
+  .hero{min-height:0}
+  .hero-text{padding:7.5rem 1.5rem 3.5rem}
+  .hero-actions{gap:.35rem}
+  /* Odd last card spans the row instead of leaving an empty cell */
+  .reviews-grid>.review-card:last-child:nth-child(odd){grid-column:span 2}
+  .ba-grid>.ba-pair:last-child:nth-child(odd){grid-column:span 2}
+  .cta-actions .btn-primary,.cta-actions .btn-secondary,.contact-actions .btn-primary,.contact-actions .btn-secondary{padding-left:1rem;padding-right:1rem;text-align:center}
+  .vehicle-toggle{width:100%}
+  .toggle-btn{flex:1;padding-left:.5rem;padding-right:.5rem}
+}
+@media(max-width:480px){
+  .ba-grid>.ba-pair:last-child:nth-child(odd){grid-column:auto}
+  .reviews-grid>.review-card:last-child:nth-child(odd){grid-column:auto}
+}
+@media(max-width:420px){
+  .service-card{padding:1rem .8rem}
+  .service-name{font-size:1rem}
+  .service-price{font-size:1.1rem}
+  .service-card--premium .service-name{padding-right:0;padding-top:1.4rem}
+  .about-stats{gap:1.25rem}
+}

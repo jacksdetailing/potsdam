@@ -1,7 +1,7 @@
 /* ── Booking wizard: centered card, dark header + estimate bar, no imagery ── */
-.bk-wrap{max-width:880px;margin:0 auto;padding:2.5rem 2rem 4.5rem}
+.bk-wrap{max-width:880px;margin:0 auto;padding:2rem 2rem 4.5rem}
 .bk-shell{max-width:800px;margin:0 auto;background:var(--white);border:1px solid rgba(30,19,10,.2);border-radius:8px;overflow:hidden;box-shadow:0 34px 80px rgba(30,19,10,.34)}
-.bk-main{display:flex;flex-direction:column;min-height:640px}
+.bk-main{display:flex;flex-direction:column}
 .bk-head{background:linear-gradient(160deg,#2a1a0c,#120b05 72%);color:var(--off-white);padding:1.35rem 2.4rem 1.15rem;border-bottom:3px solid var(--accent)}
 .bk-head-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.85rem}
 .bk-head-brand{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
@@ -46,9 +46,9 @@
 .bk-areas.show{display:flex}
 .bk-areas .bk-areas-label{font-size:.82rem;color:var(--mid)}
 .bk-stepper{display:inline-flex;align-items:center;border:1.5px solid #c9bba6;border-radius:3px;overflow:hidden}
-.bk-stepper button{width:34px;height:34px;border:none;background:var(--off-white);font-size:1.05rem;cursor:pointer;color:var(--brown)}
+.bk-stepper button{width:44px;height:44px;border:none;background:var(--off-white);font-size:1.05rem;cursor:pointer;color:var(--brown)}
 .bk-stepper button:hover{background:var(--brown);color:var(--accent)}
-.bk-stepper output{min-width:36px;text-align:center;font-weight:500}
+.bk-stepper output{min-width:40px;text-align:center;font-weight:500}
 .bk-fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .bk-field{display:flex;flex-direction:column;gap:.35rem}
 .bk-field.full{grid-column:1/-1}
@@ -80,12 +80,12 @@
 .bk-review-row:last-child .v{color:var(--accent);font-weight:600}
 .bk-review-row .k{color:#6b5a49;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding-top:.15rem;white-space:nowrap}
 .bk-review-row .v{text-align:right;color:var(--brown);font-weight:400}
-.bk-review-row .v button{background:none;border:none;color:#7d6036;font-size:.78rem;cursor:pointer;text-decoration:underline;margin-left:.5rem;padding:0}
+.bk-review-row .v button{background:none;border:none;color:#7d6036;font-size:.8rem;cursor:pointer;text-decoration:underline;margin-left:.35rem;padding:.6rem .35rem}
 .bk-note{font-size:.85rem;color:var(--mid);line-height:1.65;margin-top:1.1rem}
 .bk-spinner{width:16px;height:16px;border:2px solid rgba(250,248,245,.35);border-top-color:var(--accent);border-radius:50%;animation:bkSpin .7s linear infinite;display:none}
 .bk-btn.loading .bk-spinner{display:block}
 @keyframes bkSpin{to{transform:rotate(360deg)}}
-.bk-success{display:none;text-align:center;padding:3rem 2rem 2.6rem}
+.bk-success{display:none;text-align:center;padding:2.6rem 1.5rem 2.4rem}
 .bk-success.show{display:block;animation:bkIn .55s both}
 .bk-success h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:2.6rem;text-transform:uppercase;color:var(--brown)}
 .bk-success h2 em{font-style:normal;color:#7d6036}
@@ -134,4 +134,30 @@
   .bk-checkring circle,.bk-checkring path{animation:none;stroke-dashoffset:0}
   .bk-progress span::after{transition:none}
   .bk-card:hover,.bk-btn.next:hover{transform:none}
+}
+
+/* ── Layout audit cleanup (2026-12-14) ── */
+.bk-estimate-main,.bk-estimate-side{min-width:0}
+.bk-summary .row span:first-child{overflow-wrap:break-word}
+.bk-total .t-amt{font-size:clamp(1.7rem,5vw,2.3rem);white-space:nowrap}
+.bk-field input,.bk-field select{min-height:48px}
+.bk-areas{flex-wrap:wrap}
+.bk-btn{min-height:48px;justify-content:center}
+@media(max-width:760px){
+  .bk-wrap{padding:1.4rem 1rem 3.5rem}
+  #bookingForm{padding:1.6rem 1.1rem 1.4rem}
+  /* Keep header on one row; compact estimate so Continue stays reachable */
+  .bk-head-top{flex-direction:row;align-items:baseline}
+  .bk-step-label{text-align:right}
+  .bk-estimate{margin-top:1.4rem;padding:1.1rem 1.15rem 1rem;gap:.85rem}
+  .bk-callouts,.bk-side-note{display:none}
+  .bk-caption{font-size:.88rem}
+  .bk-nav{gap:.7rem;padding-top:1.3rem}
+  .bk-nav .bk-btn.next{flex:1}
+}
+@media(max-width:380px){
+  .bk-nav .bk-btn{padding:.85rem .9rem;font-size:.92rem}
+  .bk-head{padding:1.05rem 1.1rem .95rem}
+  .bk-head-brand{font-size:.95rem}
+  .bk-step-label{font-size:.62rem}
 }
