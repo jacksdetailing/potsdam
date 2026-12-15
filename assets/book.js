@@ -1,7 +1,9 @@
 (function(){
 'use strict';
-/* Web3Forms public access key — submissions are delivered to Jack's Detailing's booking inbox. */
+/* Web3Forms public access key — submissions are delivered to the Jack's Detailing LLC booking inbox. */
 var WEB3FORMS_ACCESS_KEY = 'bce4e5fc-6a74-4d88-89c8-7cbec038da0c';
+/* Second public access key — copy of each submission to productions@jdmeyersjr.com. */
+var WEB3FORMS_COPY_ACCESS_KEY = 'be1dfd64-6002-4595-94b7-a8a01b20f969';
 
 var SERVICES = {
   full:     { name:'Full Detail',      car:200, truck:250, from:false,
@@ -194,7 +196,7 @@ function submit(){
   var payload = {
     access_key: WEB3FORMS_ACCESS_KEY,
     subject: 'New booking request — ' + SERVICES[state.service].name + ' — ' + fieldValue('bkName'),
-    from_name: "Jack's Detailing Website",
+    from_name: "Jack's Detailing LLC Website",
     replyto: fieldValue('bkEmail'),
     botcheck: document.getElementById('bkBotcheck').checked,
     'Customer name': fieldValue('bkName'),
@@ -215,11 +217,19 @@ function submit(){
     'Notes / vehicle condition': fieldValue('bkNotes') || '—'
   };
 
-  fetch('https://api.web3forms.com/submit', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify(payload)
-  }).then(function(res){ return res.json().catch(function(){ return { success: res.ok }; }); })
+  function postToWeb3Forms(accessKey){
+    var body = {};
+    for(var k in payload) body[k] = payload[k];
+    body.access_key = accessKey;
+    return fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function(res){ return res.json().catch(function(){ return { success: res.ok }; }); });
+  }
+  /* Copy to productions inbox; never block or fail the customer on the copy. */
+  postToWeb3Forms(WEB3FORMS_COPY_ACCESS_KEY).catch(function(){});
+  postToWeb3Forms(WEB3FORMS_ACCESS_KEY)
     .then(function(data){
       if(data && data.success){
         form.style.display = 'none';
