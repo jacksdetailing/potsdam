@@ -956,3 +956,108 @@ footer{flex-wrap:wrap;gap:1rem}
 .cta-band .btn-secondary:hover{background:var(--off-white);color:var(--brown)}
 .cta-band .cta-phone{color:var(--accent);text-decoration:none;font-weight:600}
 @media(max-width:768px){.footer-contact{text-align:center}.cta-actions .btn-primary,.cta-actions .btn-secondary,.contact-actions .btn-primary,.contact-actions .btn-secondary{width:100%;justify-content:center}}
+
+/* ── Dark accents (contrast pass, 2026-12-14) ──
+   Espresso/tan brand, light sections stay light with deeper borders/text. */
+:root{
+  --mid:#6b5a49;
+  --light:#cfc3b6;
+  --off-white:#ece3d8;
+  --white:#f8f4ee;
+  --tan-dark:#7d6036;
+}
+body{background:#f3ede4}
+/* Dark nav */
+nav{background:rgba(18,11,5,.96);border-bottom:1px solid rgba(200,169,122,.35);box-shadow:0 10px 30px rgba(15,11,8,.28)}
+.nav-logo{color:var(--off-white)}
+.nav-links a{color:rgba(242,237,232,.72)}
+.nav-links a:hover{color:var(--accent)}
+.nav-phone{color:var(--accent)!important}
+.nav-cta{background:var(--accent);color:var(--brown)!important;font-weight:600}
+.nav-cta:hover{background:var(--off-white)}
+.nav-hamburger span{background:var(--off-white)}
+.mobile-menu{background:#160d06;border-bottom:2px solid var(--accent)}
+.mobile-menu a{color:rgba(242,237,232,.85);border-bottom-color:rgba(200,169,122,.22)}
+.mobile-menu a:last-child{background:var(--accent);color:var(--brown);font-weight:600}
+/* Hero: deeper text panel + stronger photo overlay */
+.hero-text{background:linear-gradient(160deg,#f4ecdf 0%,#e9dcc7 78%,#dfcdb0 100%)}
+.hero-eyebrow{color:var(--tan-dark);font-weight:500}
+.hero-sub{color:#5d4c3a}
+.hero-photo::after{background:linear-gradient(to right,#e9dcc7 0%,transparent 20%),linear-gradient(to bottom,rgba(15,11,8,.28) 0%,rgba(15,11,8,.62) 100%)}
+.btn-primary{box-shadow:0 12px 28px rgba(30,19,10,.3)}
+.btn-primary:hover{background:var(--black)}
+.btn-ghost{color:#5d4c3a;border-bottom-color:var(--tan-dark)}
+.service-tags-bar{background:linear-gradient(90deg,#120b05,#2a1a0c 50%,#120b05);border-top:1px solid rgba(200,169,122,.35);border-bottom:1px solid rgba(200,169,122,.35)}
+/* Dark page-hero bands on subpages */
+.page-hero{background:linear-gradient(160deg,#2a1a0c,#120b05 75%);border-bottom:3px solid var(--accent)}
+.page-hero h1{color:var(--off-white)}
+.page-hero .lede{color:rgba(242,237,232,.8)}
+.page-hero .lede a{color:var(--accent)}
+.page-hero .section-label{color:var(--accent)}
+.breadcrumb{color:rgba(242,237,232,.55)}
+.breadcrumb a{color:rgba(242,237,232,.7)}
+.breadcrumb a:hover{color:var(--accent)}
+/* Section labels/titles + card grids */
+.section-label{color:var(--tan-dark);font-weight:500}
+.services-grid,.addons-grid,.reviews-grid{background:#b3a189;border-color:#b3a189;box-shadow:0 18px 44px rgba(30,19,10,.16)}
+.service-card{background:#fffdf9;border-top:3px solid transparent}
+.service-card:hover{background:#f1e7d7;border-top-color:var(--accent)}
+.service-icon{color:var(--tan-dark)}
+.service-card--premium{background:linear-gradient(160deg,#2a1a0c,#160d06 78%)}
+.service-card--premium:hover{background:linear-gradient(160deg,#33200f,#1b1007 78%)}
+.service-card--premium .service-name{color:var(--off-white)}
+.service-card--premium .service-desc{color:rgba(242,237,232,.75)}
+.service-card--premium .service-price{color:var(--accent)}
+.service-card--premium .card-link{color:var(--accent)}
+.service-badge{background:var(--accent);color:var(--brown)}
+.addon-card{background:#fffdf9}
+.addon-icon{color:var(--tan-dark)}
+.vehicle-toggle{border-color:var(--brown);box-shadow:0 8px 22px rgba(30,19,10,.14)}
+.toggle-btn{background:var(--off-white);color:#5d4c3a}
+.toggle-btn.active{background:var(--brown);color:var(--accent)}
+/* Dark about/contact/CTA bands */
+.about{background:linear-gradient(160deg,#241708,#0f0b08 78%)}
+.about-body{color:rgba(242,237,232,.78)}
+.contact{background:linear-gradient(160deg,#2a1a0c,#120b05 78%);color:var(--off-white)}
+.contact .section-label{color:var(--accent)}
+.contact .section-title{color:var(--off-white)}
+.contact-sub{color:rgba(242,237,232,.78)}
+.contact .btn-secondary{color:var(--off-white);border-color:rgba(242,237,232,.55)}
+.contact .btn-secondary:hover{background:var(--off-white);color:var(--brown)}
+.cta-band{background:linear-gradient(160deg,#241708,#0f0b08 78%);border-top:3px solid var(--accent)}
+.cta-band p{color:rgba(242,237,232,.75)}
+/* Reviews + gallery */
+.reviews-section{background:linear-gradient(180deg,#f3ede4,#e9dcc7)}
+.review-card{background:#fffdf9;border-top:3px solid var(--brown)}
+.review-card:hover{background:#f1e7d7}
+.review-stars{color:#a37f47}
+.review-text{color:#5d4c3a}
+.gallery-cell,.g-cell{background:var(--brown)}
+.ba-img img,.g-cell img,.home-gallery img{filter:saturate(1.05) contrast(1.04)}
+.split-photo img{border:1px solid rgba(30,19,10,.35);box-shadow:0 22px 48px rgba(30,19,10,.28)}
+/* Dark price box + prose/FAQ accents */
+.price-box{background:linear-gradient(160deg,#2a1a0c,#160d06 78%);border:1px solid rgba(200,169,122,.4);border-top:3px solid var(--accent);box-shadow:0 18px 42px rgba(30,19,10,.26)}
+.price-box .row{color:rgba(242,237,232,.82);border-bottom-color:rgba(200,169,122,.25)}
+.price-box .amt{color:var(--accent)}
+.prose h2{border-bottom:2px solid var(--accent);padding-bottom:.35rem}
+.faq details{border-bottom-color:#b3a189}
+.faq summary:hover{color:var(--tan-dark)}
+.card-link{border-bottom-color:var(--tan-dark)}
+.btn-secondary{border-width:1.5px}
+/* Deepened footer */
+footer{background:#0a0603;border-top:3px solid var(--accent);color:rgba(242,237,232,.58)}
+.footer-brand{color:rgba(242,237,232,.82)}
+footer a{color:rgba(242,237,232,.58)}
+/* Mobile hero: dark photo treatment with cream text */
+@media(max-width:768px){
+  .hero-text{background-image:var(--hero-bg)}
+  .hero-text::before{background:linear-gradient(to bottom,rgba(15,11,8,.84) 0%,rgba(15,11,8,.68) 60%,rgba(15,11,8,.8) 100%)}
+  .hero-eyebrow{color:var(--accent)}
+  .hero h1{color:var(--off-white)}
+  .hero-sub{color:rgba(242,237,232,.88)}
+  .hero .btn-primary{background:var(--accent);color:var(--brown)}
+  .hero .btn-ghost{color:rgba(242,237,232,.88);border-bottom-color:var(--accent)}
+}
+.page-hero .btn-primary{background:var(--accent);color:var(--brown)}
+.page-hero .btn-primary:hover{background:var(--off-white)}
+.page-hero .btn-ghost{color:rgba(242,237,232,.88);border-bottom-color:var(--accent)}

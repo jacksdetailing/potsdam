@@ -21,7 +21,7 @@ var ADDONS = {
   glass: { name:'Glass Coating', price:100 },
   stain: { name:'Stain Removal', price:40 }
 };
-var STEP_NAMES = ['Your Vehicle','Choose Service','Add-Ons','Your Details','Review & Send'];
+var STEP_NAMES = ['Your Vehicle','Choose Your Service','Add-Ons','Your Details','Review & Send'];
 
 var state = {
   step: 1, vehicle: 'car', service: null,
@@ -31,7 +31,7 @@ var state = {
 
 var $ = function(s, r){ return (r||document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
-var stage = $('#carStage'), caption = $('#carCaption'), callouts = $('#carCallouts');
+var caption = $('#bkCaption'), callouts = $('#bkCallouts');
 var summaryEl = $('#bkSummary'), totalEl = $('#bkTotal');
 var form = $('#bookingForm');
 
@@ -46,17 +46,7 @@ function estimateText(){
   return t;
 }
 
-function renderCar(){
-  stage.setAttribute('data-vehicle', state.vehicle);
-  var fx = [];
-  if(state.service === 'interior' || state.service === 'full') fx.push('interior');
-  if(state.service === 'exterior' || state.service === 'full') fx.push('exterior');
-  if(state.service === 'ceramic') fx.push('ceramic');
-  if(state.glass) fx.push('glass');
-  if(state.stain) fx.push('stain');
-  if(state.mobile) fx.push('mobile');
-  stage.setAttribute('data-fx', fx.join(' '));
-
+function renderCaption(){
   if(state.service){
     caption.innerHTML = SERVICES[state.service].caption +
       (state.mobile ? ' We come to you — mobile service on request.' : '');
@@ -69,8 +59,8 @@ function renderCar(){
     }).join('');
   } else {
     caption.innerHTML = state.vehicle === 'truck'
-      ? 'Truck / SUV selected. Pick a service and watch what\u2019s included light up.'
-      : 'Car / sedan selected. Pick a service and watch what\u2019s included light up.';
+      ? 'Truck / SUV selected. Choose a service to see your estimate.'
+      : 'Car / sedan selected. Choose a service to see your estimate.';
     callouts.innerHTML = '';
   }
 }
@@ -93,7 +83,7 @@ function renderSummary(){
   });
 }
 
-function render(){ renderCar(); renderSummary(); }
+function render(){ renderCaption(); renderSummary(); }
 
 /* ── Steps ── */
 function showStep(n, fromBack){

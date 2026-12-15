@@ -46,14 +46,16 @@
 
 <section class="page-hero"><p class="breadcrumb"><a href="/">Home</a> &rsaquo; Book</p>
 <p class="section-label">Online Booking</p><h1>Book Your <em>Detail</em></h1>
-<p class="lede">Pick your vehicle and service, watch exactly what's included light up, and send your request in under a minute. We'll confirm your appointment shortly after — or call or text <a href="tel:+13158540331">315-854-0331</a> if you'd rather talk it through.</p></section>
+<p class="lede">Choose your vehicle and service, see your price, and send your request in under a minute. We'll confirm your appointment shortly after — or call or text <a href="tel:+13158540331">315-854-0331</a> if you'd rather talk it through.</p></section>
 
 <div class="bk-wrap">
   <div class="bk-shell" id="bkShell">
     <div class="bk-main">
-      <form id="bookingForm" novalidate>
+      <div class="bk-head">
+        <div class="bk-head-top"><span class="bk-head-brand">Jack's Detailing</span><p class="bk-step-label" id="bkStepLabel">Step <strong>1 of 5</strong> · Your Vehicle</p></div>
         <div class="bk-progress" id="bkProgress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-        <p class="bk-step-label" id="bkStepLabel">Step <strong>1 of 5</strong> · Your Vehicle</p>
+      </div>
+      <form id="bookingForm" novalidate>
         <input type="checkbox" id="bkBotcheck" class="bk-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <!-- Step 1: Vehicle -->
@@ -83,7 +85,7 @@
         <!-- Step 2: Service -->
         <section class="bk-step" data-step="2" aria-label="Step 2: Choose service">
           <h2>Choose Your <em>Service</em></h2>
-          <p class="bk-sub">Tap a package and the view above shows exactly what gets detailed.</p>
+          <p class="bk-sub">Tap a package — prices shown are for your selected vehicle, and your estimate updates below.</p>
           <div class="bk-opts">
             <label class="bk-opt">
               <input type="radio" name="service" value="full">
@@ -91,6 +93,7 @@
                 <span class="bk-badge">Most Popular</span>
                 <span class="bk-name">Full Detail</span>
                 <span class="bk-desc">Complete interior and exterior clean — the whole car, done right.</span>
+                <span class="bk-includes">Interior deep clean · Exterior hand wash · Wheels &amp; tires · Windows &amp; trim</span>
                 <span class="bk-price bk-price-amt" data-service="full">$200</span>
               </span>
             </label>
@@ -99,6 +102,7 @@
               <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
                 <span class="bk-name">Interior Only</span>
                 <span class="bk-desc">Seats, carpets, dash, console and interior glass, deep cleaned.</span>
+                <span class="bk-includes">Seats &amp; carpets · Dash &amp; console · Interior glass · Vacuum &amp; wipe-down</span>
                 <span class="bk-price bk-price-amt" data-service="interior">$150</span>
               </span>
             </label>
@@ -107,6 +111,7 @@
               <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
                 <span class="bk-name">Exterior Only</span>
                 <span class="bk-desc">Hand wash, hand dry and exterior wipe-down for a clean shine.</span>
+                <span class="bk-includes">Hand wash · Hand dry · Exterior wipe-down</span>
                 <span class="bk-price bk-price-amt" data-service="exterior">$50</span>
               </span>
             </label>
@@ -116,6 +121,7 @@
                 <span class="bk-badge">Paint Correction Included</span>
                 <span class="bk-name">Ceramic Coating</span>
                 <span class="bk-desc">Long-lasting protective coating with deep gloss and water beading.</span>
+                <span class="bk-includes">Paint correction included · Protective coating · Water beading · Deep gloss</span>
                 <span class="bk-price bk-price-amt" data-service="ceramic">from $500</span>
               </span>
             </label>
@@ -240,6 +246,18 @@
         </section>
 
         <div class="bk-step-error" id="bkStepError" role="alert"></div>
+        <div class="bk-estimate" aria-label="Your booking summary">
+          <div class="bk-estimate-main">
+            <p class="bk-side-label">Your Detail</p>
+            <p class="bk-caption" id="bkCaption" aria-live="polite">Car / sedan selected. Choose a service to see your estimate.</p>
+            <div class="bk-callouts" id="bkCallouts"></div>
+          </div>
+          <div class="bk-estimate-side">
+            <div class="bk-summary" id="bkSummary" aria-live="polite"></div>
+            <div class="bk-total"><span class="t-label">Estimate</span><span class="t-amt" id="bkTotal" aria-live="polite">—</span></div>
+          </div>
+          <p class="bk-side-note">Estimate only — final price confirmed before booking. Questions? Call or text <a href="tel:+13158540331">315-854-0331</a> or email <a href="mailto:jkessler059@gmail.com">jkessler059@gmail.com</a>.</p>
+        </div>
         <div class="bk-nav">
           <button type="button" class="bk-btn back" id="bkBack" style="visibility:hidden">← Back</button>
           <button type="submit" class="bk-btn next" id="bkNext">Continue <span aria-hidden="true">→</span></button>
@@ -251,70 +269,12 @@
           <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35"/><path d="M26 41 L36 51 L55 30"/></svg>
         </div>
         <h2>Request <em>Received</em></h2>
-        <div class="bk-drive" aria-hidden="true"><div class="bk-drive-img"></div></div>
         <p>Thanks — your booking request is in. Jack's Detailing will confirm your appointment shortly. Need us sooner? Call or text <a href="tel:+13158540331">315-854-0331</a>.</p>
         <a class="bk-btn back" href="/">Back to Home</a>
       </div>
       <noscript><p class="bk-note" style="margin-top:1.5rem">Online booking needs JavaScript — please call or text <a href="tel:+13158540331">315-854-0331</a> or email <a href="mailto:jkessler059@gmail.com">jkessler059@gmail.com</a> to book.</p></noscript>
     </div>
 
-    <aside class="bk-side" aria-label="Your booking summary">
-      <p class="bk-side-label">Your Detail</p>
-      <div class="bk-car-stage" id="carStage" data-vehicle="car" data-fx="">
-        <div class="bk-car-visual" role="img" aria-label="Top-down view of your vehicle; the selected service highlights what is included">
-          <div class="bk-car-photo photo-sedan" aria-hidden="true"></div>
-          <div class="bk-car-photo photo-suv" aria-hidden="true"></div>
-          <div class="fx fx-interior" aria-hidden="true">
-            <span class="cabin-glow"></span>
-            <span class="sparkle" style="left:34%;top:33%"></span>
-            <span class="sparkle s2" style="left:58%;top:42%"></span>
-            <span class="sparkle s3" style="left:42%;top:55%"></span>
-            <span class="sparkle s4" style="left:63%;top:62%"></span>
-          </div>
-          <div class="fx fx-exterior" aria-hidden="true">
-            <span class="shine-sweep"></span>
-            <span class="drop" style="left:38%;top:12%"></span>
-            <span class="drop d2" style="left:60%;top:18%"></span>
-            <span class="drop d3" style="left:47%;top:47%"></span>
-            <span class="drop d4" style="left:64%;top:58%"></span>
-            <span class="drop d2" style="left:40%;top:86%"></span>
-            <span class="drop d3" style="left:58%;top:91%"></span>
-          </div>
-          <div class="fx fx-ceramic" aria-hidden="true">
-            <span class="shield-line"></span>
-            <span class="bead" style="left:36%;top:10%"></span>
-            <span class="bead d2" style="left:62%;top:22%"></span>
-            <span class="bead d3" style="left:44%;top:50%"></span>
-            <span class="bead d4" style="left:60%;top:74%"></span>
-            <span class="bead d2" style="left:42%;top:90%"></span>
-          </div>
-          <div class="fx fx-glass" aria-hidden="true">
-            <span class="glass-zone gz-windshield"></span>
-            <span class="glass-zone gz-roof"></span>
-            <span class="glass-zone gz-rear"></span>
-            <span class="bead" style="left:40%;top:31%"></span>
-            <span class="bead d2" style="left:60%;top:34%"></span>
-            <span class="bead d3" style="left:48%;top:52%"></span>
-            <span class="bead d4" style="left:58%;top:76%"></span>
-          </div>
-          <div class="fx fx-stain" aria-hidden="true">
-            <span class="stain-spot" style="left:36%;top:44%"></span>
-            <span class="stain-spot" style="left:58%;top:48%"></span>
-            <span class="stain-spot" style="left:46%;top:60%"></span>
-          </div>
-          <div class="fx fx-mobile" aria-hidden="true">
-            <span class="pin-ring"></span>
-            <svg class="pin" viewBox="0 0 48 60"><path d="M24 2 C12 2 3 11 3 22 C3 38 24 58 24 58 C24 58 45 38 45 22 C45 11 36 2 24 2 Z" fill="#c8a97a"/><circle cx="24" cy="22" r="8" fill="#1e130a"/></svg>
-          </div>
-          <div class="bk-car-vignette" aria-hidden="true"></div>
-        </div>
-        <p class="bk-car-caption" id="carCaption" aria-live="polite">Car / sedan selected. Pick a service and watch what's included light up.</p>
-        <div class="bk-callouts" id="carCallouts" aria-hidden="true"></div>
-      </div>
-      <div class="bk-summary" id="bkSummary" aria-live="polite"></div>
-      <div class="bk-total"><span class="t-label">Estimate</span><span class="t-amt" id="bkTotal" aria-live="polite">—</span></div>
-      <p class="bk-side-note">Estimate only — final price confirmed before booking. Questions? Call or text <a href="tel:+13158540331">315-854-0331</a> or email <a href="mailto:jkessler059@gmail.com">jkessler059@gmail.com</a>.</p>
-    </aside>
   </div>
 </div>
 
