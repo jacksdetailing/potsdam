@@ -234,10 +234,12 @@ function submit(){
 }
 
 /* ── Wiring ── */
-$$('input[name="vehicle"]').forEach(function(r){
+/* Radio only: the vehicle year/make/model text field also uses name="vehicle",
+   and letting its change event set state.vehicle made estimates $NaN. */
+$$('input[type="radio"][name="vehicle"]').forEach(function(r){
   r.addEventListener('change', function(){ state.vehicle = r.value; render(); });
 });
-$$('input[name="service"]').forEach(function(r){
+$$('input[type="radio"][name="service"]').forEach(function(r){
   r.addEventListener('change', function(){ state.service = r.value; hideStepError(); render(); });
 });
 $('#addonGlass').addEventListener('change', function(e){ state.glass = e.target.checked; render(); });
