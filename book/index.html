@@ -55,6 +55,7 @@
         <div class="bk-head-top"><span class="bk-head-brand">Jack's Detailing LLC</span><p class="bk-step-label" id="bkStepLabel">Step <strong>1 of 5</strong> · Your Vehicle</p></div>
         <div class="bk-progress" id="bkProgress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
       </div>
+      <div class="bk-pay-banner" id="bkPayBanner" role="status" hidden></div>
       <form id="bookingForm" novalidate>
         <input type="checkbox" id="bkBotcheck" class="bk-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -242,6 +243,30 @@
           <h2>Review &amp; <em>Send</em></h2>
           <p class="bk-sub">Everything look right? Send your request and we'll confirm your appointment shortly.</p>
           <div class="bk-review" id="bkReview"></div>
+          <fieldset class="bk-pay">
+            <legend>How would you like to pay?</legend>
+            <div class="bk-opts">
+              <label class="bk-opt">
+                <input type="radio" name="payment" value="deposit" checked>
+                <span class="bk-card">
+                  <span class="bk-check" aria-hidden="true">✓</span>
+                  <span class="bk-name" id="bkPayDepositName">Pay $50 Deposit Now</span>
+                  <span class="bk-desc" id="bkPayDepositDesc">Balance due at your appointment. Deposit is applied to your total.</span>
+                  <span class="bk-price" id="bkPayDepositAmt">$50</span>
+                </span>
+              </label>
+              <label class="bk-opt">
+                <input type="radio" name="payment" value="full">
+                <span class="bk-card">
+                  <span class="bk-check" aria-hidden="true">✓</span>
+                  <span class="bk-name">Pay in Full Now</span>
+                  <span class="bk-desc">Pay the full estimate now — nothing due at your appointment unless the final price changes.</span>
+                  <span class="bk-price" id="bkPayFullAmt">—</span>
+                </span>
+              </label>
+            </div>
+            <p class="bk-note bk-pay-note">Secure payment by Stripe (card, Link, Apple Pay) — your card details never touch this site. Ceramic coating is a starting price and mobile service varies, so those totals are estimates: any balance or difference is confirmed with you before work begins.</p>
+          </fieldset>
           <p class="bk-note">Your preferred date and time are a request, not a guaranteed slot — Jack's Detailing LLC will confirm your exact appointment by phone, text or email. Final price is confirmed before any work begins; ceramic coating and mobile service are quoted from the estimate shown. By sending your request you agree to our <a href="/terms/">Terms of Service</a> and <a href="/privacy/">Privacy Policy</a>.</p>
         </section>
 
@@ -268,8 +293,8 @@
         <div class="bk-checkring" aria-hidden="true">
           <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35"/><path d="M26 41 L36 51 L55 30"/></svg>
         </div>
-        <h2>Request <em>Received</em></h2>
-        <p>Thanks — your booking request is in. Jack's Detailing LLC will confirm your appointment shortly. Need us sooner? Call or text <a href="tel:+13158540331">315-854-0331</a>.</p>
+        <h2 id="bkSuccessTitle">Request <em>Received</em></h2>
+        <p id="bkSuccessMsg">Thanks — your booking request is in. Jack's Detailing LLC will confirm your appointment shortly. Need us sooner? Call or text <a href="tel:+13158540331">315-854-0331</a>.</p>
         <a class="bk-btn back" href="/">Back to Home</a>
       </div>
       <noscript><p class="bk-note" style="margin-top:1.5rem">Online booking needs JavaScript — please call or text <a href="tel:+13158540331">315-854-0331</a> or email <a href="mailto:jkessler059@gmail.com">jkessler059@gmail.com</a> to book.</p></noscript>

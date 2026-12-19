@@ -28,7 +28,7 @@ var STEP_NAMES = ['Your Vehicle','Choose Your Service','Add-Ons','Your Details',
 var state = {
   step: 1, vehicle: 'car', service: null,
   glass: false, stain: false, stainAreas: 1, mobile: false,
-  location: 'shop'
+  location: 'shop', payment: 'deposit'
 };
 
 var $ = function(s, r){ return (r||document).querySelector(s); };
@@ -85,7 +85,23 @@ function renderSummary(){
   });
 }
 
-function render(){ renderCaption(); renderSummary(); }
+function totalDollars(){ return state.service ? servicePrice() + addonsTotal() : 0; }
+function paymentAmount(){ return state.payment === 'deposit' ? Math.min(50, totalDollars()) : totalDollars(); }
+function renderPayment(){
+  var total = totalDollars();
+  var depAmt = $('#bkPayDepositAmt'), fullAmt = $('#bkPayFullAmt');
+  if(!depAmt || !fullAmt) return;
+  depAmt.textContent = money(Math.min(50, total || 50));
+  fullAmt.textContent = total ? ((SERVICES[state.service].from ? 'from ' : '') + money(total)) : '—';
+  if(total && total <= 50){
+    $('#bkPayDepositName').textContent = 'Pay ' + money(total) + ' Now';
+    $('#bkPayDepositDesc').textContent = 'That covers your full estimate — nothing due at your appointment.';
+  } else {
+    $('#bkPayDepositName').textContent = 'Pay $50 Deposit Now';
+    $('#bkPayDepositDesc').textContent = 'Balance due at your appointment. Deposit is applied to your total.';
+  }
+}
+function render(){ renderCaption(); renderSummary(); renderPayment(); }
 
 /* ── Steps ── */
 function showStep(n, fromBack){
@@ -101,7 +117,7 @@ function showStep(n, fromBack){
   $('#bkStepLabel').innerHTML = 'Step <strong>' + n + ' of 5</strong> · ' + STEP_NAMES[n-1];
   $('#bkBack').style.visibility = n === 1 ? 'hidden' : 'visible';
   $('#bkNext').innerHTML = n === 5
-    ? '<span class="bk-spinner" aria-hidden="true"></span>Send Booking Request'
+    ? '<span class="bk-spinner" aria-hidden="true"></span>Send Request &amp; Continue to Payment'
     : 'Continue <span aria-hidden="true">→</span>';
   hideStepError();
   var heading = $('.bk-step.active h2');
@@ -153,6 +169,10 @@ function renderReview(){
     ['Location', state.location==='mobile' ? 'Mobile — ' + fieldValue('bkAddress')
                                            : 'At the shop — 6884 NY-56, Potsdam, NY 13676', 4],
     ['Contact', fieldValue('bkName') + ' · ' + fieldValue('bkPhone') + ' · ' + fieldValue('bkEmail'), 4],
+    ['Payment', state.payment === 'deposit'
+        ? (totalDollars() <= 50 ? 'Pay ' + money(totalDollars()) + ' now (covers full estimate)'
+                                : '$50 deposit now, balance at appointment')
+        : 'Pay in full now — ' + estimateText(), 5],
     ['Estimate', estimateText() + (state.mobile ? ' (mobile confirmed before booking)' : ''), null]
   ];
   if(fieldValue('bkNotes')) rows.push(['Notes', fieldValue('bkNotes'), 4]);
@@ -214,6 +234,8 @@ function submit(){
     'Service location': state.location === 'mobile' ? 'Mobile — ' + fieldValue('bkAddress')
                                                     : 'At the shop — 6884 NY-56, Potsdam, NY 13676',
     'Price estimate': estimateText(),
+    'Payment choice': state.payment === 'deposit' ? 'Deposit' : 'Pay in full',
+    'Payment amount due now': money(paymentAmount()) + (state.payment === 'full' && SERVICES[state.service].from ? ' (starting price)' : ''),
     'Notes / vehicle condition': fieldValue('bkNotes') || '—'
   };
 
@@ -229,13 +251,44 @@ function submit(){
   }
   /* Copy to productions inbox; never block or fail the customer on the copy. */
   postToWeb3Forms(WEB3FORMS_COPY_ACCESS_KEY).catch(function(){});
+  function showReceived(paymentNote){
+    form.style.display = 'none';
+    if(paymentNote) $('#bkSuccessMsg').innerHTML = paymentNote;
+    $('#bkSuccess').classList.add('show');
+    $('#bkSuccess').scrollIntoView({behavior:'smooth', block:'center'});
+  }
   postToWeb3Forms(WEB3FORMS_ACCESS_KEY)
     .then(function(data){
-      if(data && data.success){
-        form.style.display = 'none';
-        $('#bkSuccess').classList.add('show');
-        $('#bkSuccess').scrollIntoView({behavior:'smooth', block:'center'});
-      } else { throw new Error('submit failed'); }
+      if(!(data && data.success)) throw new Error('submit failed');
+      /* Booking request is in. Now start Stripe Checkout; if payments
+         aren't configured yet or Stripe errors, keep the booking and
+         say plainly that no payment was taken. */
+      return fetch('/api/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          paymentChoice: state.payment,
+          vehicle: state.vehicle,
+          service: state.service,
+          addons: { glass: state.glass, stainAreas: state.stain ? state.stainAreas : 0 },
+          customer: { name: fieldValue('bkName'), email: fieldValue('bkEmail'), phone: fieldValue('bkPhone') },
+          booking: {
+            date: prettyDate(fieldValue('bkDate')),
+            window: fieldValue('bkWindow'),
+            location: state.location === 'mobile' ? 'Mobile — ' + fieldValue('bkAddress') : 'At the shop',
+            vehicleDesc: fieldValue('bkVehicle')
+          }
+        })
+      }).then(function(res){ return res.json().catch(function(){ return {}; }); })
+        .then(function(session){
+          if(session && session.url){ window.location.href = session.url; return; }
+          throw new Error('checkout unavailable');
+        })
+        .catch(function(){
+          showReceived('Thanks — your booking request is in, but online payment couldn\u2019t be started, so <strong>no payment was taken</strong>. ' +
+            'Jack\u2019s Detailing LLC will confirm your appointment and payment shortly. Need us sooner? Call or text ' +
+            '<a href="tel:+13158540331">315-854-0331</a>.');
+        });
     })
     .catch(function(){
       btn.disabled = false; btn.classList.remove('loading');
@@ -310,6 +363,28 @@ if(pre === 'mobile'){
 if(params.get('vehicle') === 'truck'){
   state.vehicle = 'truck';
   document.querySelector('input[name="vehicle"][value="truck"]').checked = true;
+}
+
+$$('input[type="radio"][name="payment"]').forEach(function(r){
+  r.addEventListener('change', function(){
+    state.payment = r.value;
+    if(state.step === 5) renderReview();
+    render();
+  });
+});
+
+/* Return from Stripe Checkout: /book/?paid=success|cancelled */
+var paid = params.get('paid');
+if(paid === 'success' || paid === 'cancelled'){
+  var banner = $('#bkPayBanner');
+  banner.hidden = false;
+  banner.innerHTML = paid === 'success'
+    ? '<strong>Payment received — thank you!</strong> Your booking request was sent and your payment is in. ' +
+      'Jack\u2019s Detailing LLC will confirm your exact appointment by phone, text or email. Questions? Call or text ' +
+      '<a href="tel:+13158540331">315-854-0331</a>.'
+    : '<strong>Payment not completed.</strong> No charge was made. If you already sent the booking request, it may still be with us — ' +
+      'call or text <a href="tel:+13158540331">315-854-0331</a> to confirm, or complete the form below to book.';
+  banner.scrollIntoView({behavior:'smooth', block:'center'});
 }
 
 render();
