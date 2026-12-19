@@ -1155,7 +1155,7 @@ img,video,svg,iframe{max-width:100%}
 
 /* Header: softens/shadows once scrolled */
 body>nav{transition:box-shadow .35s ease,background .35s ease}
-body>nav.scrolled{background:rgba(250,248,245,.88);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);box-shadow:0 10px 34px rgba(30,19,10,.10)}
+body>nav.scrolled{background:rgba(18,11,5,.88);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);border-bottom:1px solid rgba(200,169,122,.35);box-shadow:0 10px 34px rgba(15,11,8,.28)}
 .nav-links a{position:relative}
 .nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:1px;background:var(--accent);transition:right .3s ease}
 .nav-links a:not(.nav-cta):hover::after{right:0}
