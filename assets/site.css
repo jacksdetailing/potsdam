@@ -1128,3 +1128,18 @@ body>nav{padding-left:max(2rem,calc((100vw - 1216px)/2));padding-right:max(2rem,
 .about-body{color:var(--mid);font-size:.95rem}
 .stat-num{color:var(--brown)}
 .stat-label{color:var(--mid)}
+
+/* Logo lockup (2026-12-19) */
+.nav-logo{display:flex;align-items:center;gap:.65rem;white-space:nowrap}
+.nav-logo img{height:30px;width:auto;display:block}
+.footer-brand{display:flex;align-items:center;gap:.6rem}
+.footer-brand img{height:28px;width:auto;display:block}
+@media(max-width:768px){
+  .nav-logo{gap:.5rem;font-size:1.05rem}
+  .nav-logo img{height:24px}
+  .footer-brand{justify-content:center}
+}
+@media(max-width:380px){
+  .nav-logo img{height:20px}
+  .nav-logo{font-size:.95rem}
+}
