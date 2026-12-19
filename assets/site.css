@@ -24,7 +24,7 @@
     }
 
     /* ── NAV ── */
-    nav {
+    body > nav {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 200;
@@ -434,7 +434,7 @@
     /* ── MOBILE ── */
     @media (max-width: 768px) {
       /* Nav */
-      nav { padding: 0.85rem 1.25rem; }
+      body > nav { padding: 0.85rem 1.25rem; }
       .nav-links { display: none; }
       .nav-hamburger { display: flex; }
 
@@ -848,7 +848,7 @@
 .faq{max-width:72ch}.faq details{border-bottom:1px solid var(--light);padding:1rem 0}
 .faq summary{cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.03em;text-transform:uppercase;color:var(--brown)}
 .faq p{margin-top:.6rem;font-size:.9rem;line-height:1.7;color:var(--mid)}
-.footer-nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:center}
+.footer-nav{position:static;background:transparent;border:none;box-shadow:none;backdrop-filter:none;min-height:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:center}
 .cta-band{background:var(--brown);color:var(--off-white);padding:3rem 2rem;text-align:center}
 .cta-band h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(1.9rem,4vw,2.8rem);text-transform:uppercase;color:var(--white);margin-bottom:.6rem}
 .cta-band p{color:rgba(242,237,232,.65);font-size:.92rem;margin-bottom:1.5rem}
@@ -884,7 +884,7 @@ footer{flex-wrap:wrap;gap:1rem}
 }
 body{background:#f3ede4}
 /* Dark nav */
-nav{background:rgba(18,11,5,.96);border-bottom:1px solid rgba(200,169,122,.35);box-shadow:0 10px 30px rgba(15,11,8,.28)}
+body>nav{background:rgba(18,11,5,.96);border-bottom:1px solid rgba(200,169,122,.35);box-shadow:0 10px 30px rgba(15,11,8,.28)}
 .nav-logo{color:var(--off-white)}
 .nav-links a{color:rgba(242,237,232,.72)}
 .nav-links a:hover{color:var(--accent)}
@@ -977,7 +977,7 @@ section[id]{scroll-margin-top:72px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 /* Consistent content width (backgrounds stay full-bleed) */
 .section,.page-hero,.about,.cta-band,footer{padding-left:max(2rem,calc((100vw - 1216px)/2));padding-right:max(2rem,calc((100vw - 1216px)/2))}
-nav{padding-left:max(2rem,calc((100vw - 1216px)/2));padding-right:max(2rem,calc((100vw - 1216px)/2));min-height:56px;padding-top:.55rem;padding-bottom:.55rem}
+body>nav{padding-left:max(2rem,calc((100vw - 1216px)/2));padding-right:max(2rem,calc((100vw - 1216px)/2));min-height:56px;padding-top:.55rem;padding-bottom:.55rem}
 .hero-text{padding-left:max(3rem,calc((100vw - 1216px)/2))}
 /* Nav tap targets + intermediate widths */
 .nav-links a{display:inline-block;padding:.65rem 0}
@@ -1023,7 +1023,7 @@ nav{padding-left:max(2rem,calc((100vw - 1216px)/2));padding-right:max(2rem,calc(
 }
 @media(max-width:768px){
   .section,.page-hero,.about,.cta-band,footer{padding-left:1.25rem;padding-right:1.25rem}
-  nav{padding-left:1.25rem;padding-right:1.25rem}
+  body>nav{padding-left:1.25rem;padding-right:1.25rem}
   .hero{min-height:0}
   .hero-text{padding:7.5rem 1.5rem 3.5rem}
   .hero-actions{gap:.35rem}
@@ -1047,7 +1047,7 @@ nav{padding-left:max(2rem,calc((100vw - 1216px)/2));padding-right:max(2rem,calc(
 }
 
 /* ── Minimal homepage (2026-12-19) ── */
-.min-home{padding-top:52px}
+.min-home{padding-top:56px}
 .min-hero{max-width:1160px;margin:0 auto;padding:4.5rem 2rem 3.5rem;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
 .min-eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-bottom:1rem}
 .min-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(3.2rem,7vw,5.6rem);line-height:.95;letter-spacing:.01em;text-transform:uppercase;color:var(--brown)}
