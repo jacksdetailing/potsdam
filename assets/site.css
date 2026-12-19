@@ -1215,3 +1215,7 @@ body>nav.scrolled{background:rgba(250,248,245,.88);-webkit-backdrop-filter:blur(
   .js-reveal .reveal{opacity:1;transform:none}
   .px-wrap>.min-hero-img{transform:none}
 }
+
+/* Real Google reviews (2026-12-19) */
+.review-meta{font-size:.72rem;letter-spacing:.04em;color:#8a7a68;margin-top:-.35rem}
+.reviews-summary{text-align:center;font-size:1rem;letter-spacing:.06em;color:var(--brown);margin:0 0 1.5rem}
