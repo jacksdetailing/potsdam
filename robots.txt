@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jacksdetailing-potsdam.pages.dev/sitemap.xml
+Sitemap: https://jacksdetailingllc.com/sitemap.xml
