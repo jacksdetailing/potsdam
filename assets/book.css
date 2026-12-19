@@ -231,3 +231,5 @@
   .bk-side-note{display:block}
   .bk-head{padding:0 0 .8rem}
 }
+
+.bk-step h2:focus{outline:none}

@@ -104,7 +104,7 @@ function renderPayment(){
 function render(){ renderCaption(); renderSummary(); renderPayment(); }
 
 /* ── Steps ── */
-function showStep(n, fromBack){
+function showStep(n, fromBack, isInit){
   state.step = n;
   $$('.bk-step').forEach(function(s){
     var on = +s.getAttribute('data-step') === n;
@@ -121,9 +121,9 @@ function showStep(n, fromBack){
     : 'Continue <span aria-hidden="true">→</span>';
   hideStepError();
   var heading = $('.bk-step.active h2');
-  if(heading){ heading.setAttribute('tabindex','-1'); heading.focus({preventScroll:true}); }
+  if(heading){ heading.setAttribute('tabindex','-1'); if(!isInit) heading.focus({preventScroll:true}); }
   var shell = $('#bkShell');
-  if(shell && window.innerWidth < 961) shell.scrollIntoView({behavior:'smooth', block:'start'});
+  if(shell && !isInit && window.innerWidth < 961) shell.scrollIntoView({behavior:'smooth', block:'start'});
 }
 function showStepError(msg){
   var e = $('#bkStepError'); e.textContent = msg; e.classList.add('show');
@@ -388,5 +388,5 @@ if(paid === 'success' || paid === 'cancelled'){
 }
 
 render();
-showStep(1);
+showStep(1, false, true);
 })();
