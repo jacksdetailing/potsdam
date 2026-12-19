@@ -13,6 +13,13 @@ var PAYMENTS_ENABLED = false;
 var WEB3FORMS_ACCESS_KEY = 'bce4e5fc-6a74-4d88-89c8-7cbec038da0c';
 /* Second public access key — copy of each submission to productions@jdmeyersjr.com. */
 var WEB3FORMS_COPY_ACCESS_KEY = 'be1dfd64-6002-4595-94b7-a8a01b20f969';
+/* Third copy — Jack's public email jkessler059@gmail.com.
+   PENDING: Web3Forms emails a new form's access key to the recipient
+   address, so Jack must create/verify a form for jkessler059@gmail.com
+   at web3forms.com and provide the key. Paste it between the quotes
+   below (one-line change + asset version bump) and the third copy
+   activates automatically; empty = disabled, no submit attempted. */
+var WEB3FORMS_JACK_ACCESS_KEY = '';
 
 var SERVICES = {
   full:     { name:'Full Detail',      car:200, truck:250, from:false,
@@ -266,8 +273,13 @@ function submit(){
       body: JSON.stringify(body)
     }).then(function(res){ return res.json().catch(function(){ return { success: res.ok }; }); });
   }
-  /* Copy to productions inbox; never block or fail the customer on the copy. */
+  /* Copies to productions inbox and (once key is set) Jack's public
+     email; never block or fail the customer on a copy. Primary success
+     is driven by the internal inbox submission below. */
   postToWeb3Forms(WEB3FORMS_COPY_ACCESS_KEY).catch(function(){});
+  if(WEB3FORMS_JACK_ACCESS_KEY){
+    postToWeb3Forms(WEB3FORMS_JACK_ACCESS_KEY).catch(function(){});
+  }
   function showReceived(paymentNote){
     form.style.display = 'none';
     if(paymentNote) $('#bkSuccessMsg').innerHTML = paymentNote;
