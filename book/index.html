@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261219c">
-<link rel="stylesheet" href="/assets/book.css?v=20261219c">
+<link rel="stylesheet" href="/assets/site.css?v=20261219d">
+<link rel="stylesheet" href="/assets/book.css?v=20261219d">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutomotiveBusiness", "@id": "https://jacksdetailingllc.com/#business", "name": "Jack's Detailing LLC", "legalName": "Jack's Detailing LLC", "url": "https://jacksdetailingllc.com/", "description": "Professional car detailing in Potsdam Village, NY, serving the North Country. Full details, interior and exterior cleaning, ceramic coating, paint correction, and mobile detailing on request.", "foundingDate": "2023", "disambiguatingDescription": "Jack's Detailing LLC is a new, independently owned detailing business established in 2023 at 6884 NY-56, Potsdam, NY. It is not affiliated with Big North Auto Detailing, a previous detailing business at this address.", "priceRange": "$50-$600", "telephone": "+1-315-854-0331", "email": "jkessler059@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "6884 NY-56", "addressLocality": "Potsdam", "addressRegion": "NY", "postalCode": "13676", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Potsdam, NY"}, {"@type": "Place", "name": "North Country, NY"}], "sameAs": ["https://www.instagram.com/jacksdetailing__/"], "makesOffer": [{"@type": "Offer", "priceCurrency": "USD", "price": "200", "itemOffered": {"@type": "Service", "name": "Full Detail", "description": "Complete interior and exterior detail for cars and sedans. Truck/SUV/Van $250.", "areaServed": {"@type": "City", "name": "Potsdam, NY"}}}, {"@type": "Offer", "priceCurrency": "USD", "price": "150", "itemOffered": {"@type": "Service", "name": "Interior Only Detailing", "description": "Full interior clean for cars and sedans. Truck/SUV/Van $185.", "areaServed": {"@type": "City", "name": "Potsdam, NY"}}}, {"@type": "Offer", "priceCurrency": "USD", "price": "50", "itemOffered": {"@type": "Service", "name": "Exterior Only Detailing", "description": "Hand wash, dry, and exterior wipe-down for cars and sedans. Truck/SUV/Van $75.", "areaServed": {"@type": "City", "name": "Potsdam, NY"}}}, {"@type": "Offer", "priceCurrency": "USD", "price": "500", "itemOffered": {"@type": "Service", "name": "Ceramic Coating", "description": "Long-lasting paint protection with paint correction included. Starting price for cars and sedans; truck/SUV/van from $600.", "areaServed": {"@type": "City", "name": "Potsdam, NY"}}}, {"@type": "Offer", "priceCurrency": "USD", "price": "100", "itemOffered": {"@type": "Service", "name": "Glass Coating", "description": "Hydrophobic coating on all glass, add-on.", "areaServed": {"@type": "City", "name": "Potsdam, NY"}}}, {"@type": "Offer", "priceCurrency": "USD", "price": "40", "itemOffered": {"@type": "Service", "name": "Stain Removal", "description": "Targeted stain treatment per area, add-on.", "areaServed": {"@type": "City", "name": "Potsdam, NY"}}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jacksdetailingllc.com/"}, {"@type": "ListItem", "position": 2, "name": "Book Car Detailing in Potsdam, NY", "item": "https://jacksdetailingllc.com/book/"}]}</script>
 </head>
@@ -42,32 +42,30 @@
 </div>
 <main>
 
-<section class="page-hero"><p class="breadcrumb"><a href="/">Home</a> &rsaquo; Book</p>
-<p class="section-label">Online Booking</p><h1>Book Your <em>Detail</em></h1>
-<p class="lede">Choose your vehicle and service, see your price, and send your request in under a minute. We'll confirm your appointment shortly after — or call or text <a href="tel:+13158540331">315-854-0331</a> if you'd rather talk it through.</p></section>
+<section class="page-hero bk-hero"><h1>Book Online</h1>
+<p class="lede">Pick a service, add your details, done. Prefer to talk? Call or text <a href="tel:+13158540331">315-854-0331</a>.</p></section>
 
 <div class="bk-wrap">
   <div class="bk-shell" id="bkShell">
     <div class="bk-main">
       <div class="bk-head">
-        <div class="bk-head-top"><span class="bk-head-brand">Jack's Detailing LLC</span><p class="bk-step-label" id="bkStepLabel">Step <strong>1 of 5</strong> · Your Vehicle</p></div>
-        <div class="bk-progress" id="bkProgress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="bk-head-top"><span class="bk-head-brand">Jack's Detailing LLC</span><p class="bk-step-label" id="bkStepLabel">Step <strong>1 of 3</strong> · Service</p></div>
+        <div class="bk-progress" id="bkProgress" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
       <div class="bk-pay-banner" id="bkPayBanner" role="status" hidden></div>
       <form id="bookingForm" novalidate>
         <input type="checkbox" id="bkBotcheck" class="bk-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-        <!-- Step 1: Vehicle -->
-        <section class="bk-step active" data-step="1" aria-label="Step 1: Your vehicle">
-          <h2>What Are We <em>Detailing?</em></h2>
-          <p class="bk-sub">Pricing depends on size — choose your vehicle type and every price updates instantly.</p>
+        <!-- Step 1: Vehicle + service + add-ons -->
+        <section class="bk-step active" data-step="1" aria-label="Step 1: Choose your service">
+          <h2>Pick Your Service</h2>
+          <h3 class="bk-q">1. Your vehicle</h3>
           <div class="bk-opts">
             <label class="bk-opt">
               <input type="radio" name="vehicle" value="car" checked>
               <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
                 <span class="bk-name">Car / Sedan</span>
                 <span class="bk-desc">Sedans, coupes, hatchbacks and small crossovers.</span>
-                <span class="bk-price">Full Detail $200 <small>· Interior $150 · Exterior $50</small></span>
               </span>
             </label>
             <label class="bk-opt">
@@ -75,24 +73,17 @@
               <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
                 <span class="bk-name">Truck / SUV / Van</span>
                 <span class="bk-desc">Pickups, SUVs, vans, and larger vehicles.</span>
-                <span class="bk-price">Full Detail $250 <small>· Interior $185 · Exterior $75</small></span>
               </span>
             </label>
           </div>
-        </section>
 
-        <!-- Step 2: Service -->
-        <section class="bk-step" data-step="2" aria-label="Step 2: Choose service">
-          <h2>Choose Your <em>Service</em></h2>
-          <p class="bk-sub">Tap a package — prices shown are for your selected vehicle, and your estimate updates below.</p>
+          <h3 class="bk-q">2. Your service</h3>
           <div class="bk-opts">
             <label class="bk-opt">
               <input type="radio" name="service" value="full">
               <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
-                <span class="bk-badge">Most Popular</span>
                 <span class="bk-name">Full Detail</span>
                 <span class="bk-desc">Complete interior and exterior clean — the whole car, done right.</span>
-                <span class="bk-includes">Interior deep clean · Exterior hand wash · Wheels &amp; tires · Windows &amp; trim</span>
                 <span class="bk-price bk-price-amt" data-service="full">$200</span>
               </span>
             </label>
@@ -101,7 +92,6 @@
               <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
                 <span class="bk-name">Interior Only</span>
                 <span class="bk-desc">Seats, carpets, dash, console and interior glass, deep cleaned.</span>
-                <span class="bk-includes">Seats &amp; carpets · Dash &amp; console · Interior glass · Vacuum &amp; wipe-down</span>
                 <span class="bk-price bk-price-amt" data-service="interior">$150</span>
               </span>
             </label>
@@ -110,27 +100,20 @@
               <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
                 <span class="bk-name">Exterior Only</span>
                 <span class="bk-desc">Hand wash, hand dry and exterior wipe-down for a clean shine.</span>
-                <span class="bk-includes">Hand wash · Hand dry · Exterior wipe-down</span>
                 <span class="bk-price bk-price-amt" data-service="exterior">$50</span>
               </span>
             </label>
             <label class="bk-opt">
               <input type="radio" name="service" value="ceramic">
               <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
-                <span class="bk-badge">Paint Correction Included</span>
                 <span class="bk-name">Ceramic Coating</span>
                 <span class="bk-desc">Long-lasting protective coating with deep gloss and water beading.</span>
-                <span class="bk-includes">Paint correction included · Protective coating · Water beading · Deep gloss</span>
                 <span class="bk-price bk-price-amt" data-service="ceramic">from $500</span>
               </span>
             </label>
           </div>
-        </section>
 
-        <!-- Step 3: Add-ons -->
-        <section class="bk-step" data-step="3" aria-label="Step 3: Add-ons">
-          <h2>Make It <em>Yours</em></h2>
-          <p class="bk-sub">Optional extras — add any that fit, or skip straight ahead.</p>
+          <h3 class="bk-q">3. Add-ons <span>(optional)</span></h3>
           <div class="bk-opts one">
             <label class="bk-opt">
               <input type="checkbox" id="addonGlass">
@@ -170,9 +153,9 @@
         </section>
 
         <!-- Step 4: Details -->
-        <section class="bk-step" data-step="4" aria-label="Step 4: Your details">
-          <h2>Your <em>Details</em></h2>
-          <p class="bk-sub">Tell us who you are and when works best. This is a booking request — we'll confirm your exact appointment shortly.</p>
+        <section class="bk-step" data-step="2" aria-label="Step 2: Your details">
+          <h2>Your Details</h2>
+          <p class="bk-sub">We'll confirm your exact appointment after you send this.</p>
           <div class="bk-loc" role="radiogroup" aria-label="Service location">
             <label class="bk-opt">
               <input type="radio" name="location" value="shop" checked>
@@ -237,9 +220,8 @@
         </section>
 
         <!-- Step 5: Review -->
-        <section class="bk-step" data-step="5" aria-label="Step 5: Review and send">
-          <h2>Review &amp; <em>Send</em></h2>
-          <p class="bk-sub">Everything look right? Send your request and we'll confirm your appointment shortly.</p>
+        <section class="bk-step" data-step="3" aria-label="Step 3: Review and pay">
+          <h2>Review &amp; Pay</h2>
           <div class="bk-review" id="bkReview"></div>
           <fieldset class="bk-pay">
             <legend>How would you like to pay?</legend>
@@ -263,15 +245,15 @@
                 </span>
               </label>
             </div>
-            <p class="bk-note bk-pay-note">Secure payment by Stripe (card, Link, Apple Pay) — your card details never touch this site. Ceramic coating is a starting price and mobile service varies, so those totals are estimates: any balance or difference is confirmed with you before work begins.</p>
+            <p class="bk-note bk-pay-note">Secure payment by Stripe. Ceramic and mobile totals are estimates — any difference is confirmed before work begins.</p>
           </fieldset>
-          <p class="bk-note">Your preferred date and time are a request, not a guaranteed slot — Jack's Detailing LLC will confirm your exact appointment by phone, text or email. Final price is confirmed before any work begins; ceramic coating and mobile service are quoted from the estimate shown. By sending your request you agree to our <a href="/terms/">Terms of Service</a> and <a href="/privacy/">Privacy Policy</a>.</p>
+          <p class="bk-note">This is a request, not a guaranteed slot — we'll confirm by phone, text or email. By sending you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>
         </section>
 
         <div class="bk-step-error" id="bkStepError" role="alert"></div>
         <div class="bk-estimate" aria-label="Your booking summary">
           <div class="bk-estimate-main">
-            <p class="bk-side-label">Your Detail</p>
+            
             <p class="bk-caption" id="bkCaption" aria-live="polite">Car / sedan selected. Choose a service to see your estimate.</p>
             <div class="bk-callouts" id="bkCallouts"></div>
           </div>
@@ -279,7 +261,7 @@
             <div class="bk-summary" id="bkSummary" aria-live="polite"></div>
             <div class="bk-total"><span class="t-label">Estimate</span><span class="t-amt" id="bkTotal" aria-live="polite">—</span></div>
           </div>
-          <p class="bk-side-note">Estimate only — final price confirmed before booking. Questions? Call or text <a href="tel:+13158540331">315-854-0331</a> or email <a href="mailto:jkessler059@gmail.com">jkessler059@gmail.com</a>.</p>
+          <p class="bk-side-note">Final price confirmed before booking. Questions? <a href="tel:+13158540331">315-854-0331</a></p>
         </div>
         <div class="bk-nav">
           <button type="button" class="bk-btn back" id="bkBack" style="visibility:hidden">← Back</button>
@@ -313,7 +295,7 @@
     <div>© 2026 Jack's Detailing LLC</div>
   </div>
 </footer>
-<script src="/assets/site.js?v=20261219c" defer></script>
-<script src="/assets/book.js?v=20261219c" defer></script>
+<script src="/assets/site.js?v=20261219d" defer></script>
+<script src="/assets/book.js?v=20261219d" defer></script>
 </body>
 </html>

@@ -23,7 +23,7 @@ var ADDONS = {
   glass: { name:'Glass Coating', price:100 },
   stain: { name:'Stain Removal', price:40 }
 };
-var STEP_NAMES = ['Your Vehicle','Choose Your Service','Add-Ons','Your Details','Review & Send'];
+var STEP_NAMES = ['Service','Your Details','Review & Pay'];
 
 var state = {
   step: 1, vehicle: 'car', service: null,
@@ -114,9 +114,9 @@ function showStep(n, fromBack){
   $$('#bkProgress span').forEach(function(bar, i){
     bar.className = i < n-1 ? 'done' : (i === n-1 ? 'now' : '');
   });
-  $('#bkStepLabel').innerHTML = 'Step <strong>' + n + ' of 5</strong> · ' + STEP_NAMES[n-1];
+  $('#bkStepLabel').innerHTML = 'Step <strong>' + n + ' of 3</strong> · ' + STEP_NAMES[n-1];
   $('#bkBack').style.visibility = n === 1 ? 'hidden' : 'visible';
-  $('#bkNext').innerHTML = n === 5
+  $('#bkNext').innerHTML = n === 3
     ? '<span class="bk-spinner" aria-hidden="true"></span>Send Request &amp; Continue to Payment'
     : 'Continue <span aria-hidden="true">→</span>';
   hideStepError();
@@ -161,21 +161,21 @@ function prettyDate(iso){
 function renderReview(){
   var rows = [
     ['Vehicle', (state.vehicle==='truck'?'Truck / SUV / Van':'Car / Sedan') + ' — ' + fieldValue('bkVehicle'), 1],
-    ['Service', SERVICES[state.service].name, 2],
+    ['Service', SERVICES[state.service].name, 1],
     ['Add-ons', [state.glass?'Glass Coating':null,
                  state.stain?'Stain Removal ('+state.stainAreas+(state.stainAreas>1?' areas':' area')+')':null,
-                 state.mobile?'Mobile service':null].filter(Boolean).join(', ') || 'None', 3],
-    ['Preferred', prettyDate(fieldValue('bkDate')) + ' · ' + fieldValue('bkWindow'), 4],
+                 state.mobile?'Mobile service':null].filter(Boolean).join(', ') || 'None', 1],
+    ['Preferred', prettyDate(fieldValue('bkDate')) + ' · ' + fieldValue('bkWindow'), 2],
     ['Location', state.location==='mobile' ? 'Mobile — ' + fieldValue('bkAddress')
-                                           : 'At the shop — 6884 NY-56, Potsdam, NY 13676', 4],
-    ['Contact', fieldValue('bkName') + ' · ' + fieldValue('bkPhone') + ' · ' + fieldValue('bkEmail'), 4],
+                                           : 'At the shop — 6884 NY-56, Potsdam, NY 13676', 2],
+    ['Contact', fieldValue('bkName') + ' · ' + fieldValue('bkPhone') + ' · ' + fieldValue('bkEmail'), 2],
     ['Payment', state.payment === 'deposit'
         ? (totalDollars() <= 50 ? 'Pay ' + money(totalDollars()) + ' now (covers full estimate)'
                                 : '$50 deposit now, balance at appointment')
-        : 'Pay in full now — ' + estimateText(), 5],
+        : 'Pay in full now — ' + estimateText(), 3],
     ['Estimate', estimateText() + (state.mobile ? ' (mobile confirmed before booking)' : ''), null]
   ];
-  if(fieldValue('bkNotes')) rows.push(['Notes', fieldValue('bkNotes'), 4]);
+  if(fieldValue('bkNotes')) rows.push(['Notes', fieldValue('bkNotes'), 2]);
   $('#bkReview').innerHTML = rows.map(function(r){
     return '<div class="bk-review-row"><span class="k">' + r[0] + '</span><span class="v">' +
       r[1].replace(/</g,'&lt;') +
@@ -189,11 +189,11 @@ function renderReview(){
 
 function next(){
   hideStepError();
-  if(state.step === 2 && !state.service){
-    showStepError('Please choose a service to continue — tap one of the cards above.');
+  if(state.step === 1 && !state.service){
+    showStepError('Please choose a service to continue.');
     return;
   }
-  if(state.step === 4){
+  if(state.step === 2){
     if(!validateDetails()){
       showStepError('A couple of details need attention — check the highlighted fields.');
       var bad = $('.bk-field.invalid input, .bk-field.invalid select');
@@ -202,7 +202,7 @@ function next(){
     }
     renderReview();
   }
-  if(state.step === 5){ submit(); return; }
+  if(state.step === 3){ submit(); return; }
   showStep(state.step + 1);
 }
 
@@ -368,7 +368,7 @@ if(params.get('vehicle') === 'truck'){
 $$('input[type="radio"][name="payment"]').forEach(function(r){
   r.addEventListener('change', function(){
     state.payment = r.value;
-    if(state.step === 5) renderReview();
+    if(state.step === 3) renderReview();
     render();
   });
 });

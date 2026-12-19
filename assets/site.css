@@ -1094,3 +1094,37 @@ body>nav{padding-left:max(2rem,calc((100vw - 1216px)/2));padding-right:max(2rem,
   .min-sticky-book{display:block;position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:180;background:var(--brown);color:var(--white);text-align:center;text-decoration:none;padding:1rem;border-radius:4px;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 8px 24px rgba(15,11,8,.28)}
   body{padding-bottom:4.5rem}
 }
+
+/* ── Minimal site-wide (2026-12-19): light, flat, matches homepage ── */
+.page-hero{background:var(--white);border-bottom:1px solid var(--light);padding-top:7.5rem;padding-bottom:2.2rem}
+.page-hero h1{color:var(--brown);font-size:clamp(2.6rem,6vw,4.2rem)}
+.page-hero h1 em{color:var(--brown)}
+.page-hero .lede{color:var(--mid);font-size:1.05rem}
+.page-hero .lede a{color:var(--brown)}
+.page-hero .section-label{color:var(--mid)}
+.page-hero .breadcrumb,.page-hero .breadcrumb a{color:var(--mid)}
+.page-hero .btn-primary{background:var(--brown);color:var(--white)}
+.page-hero .btn-primary:hover{background:var(--black)}
+.page-hero .btn-ghost{color:var(--brown)}
+.services-grid,.addons-grid,.reviews-grid{background:transparent;border:none;box-shadow:none;gap:1rem}
+.service-card{background:#fff;border:1px solid var(--light);border-top:1px solid var(--light);border-radius:4px}
+.service-card:hover{background:#fff;border-color:var(--mid)}
+.service-card--premium{background:#fff}
+.service-card--premium:hover{background:#fff}
+.service-card--premium .service-name{color:var(--brown)}
+.service-card--premium .service-desc{color:var(--mid)}
+.service-card--premium .service-price{color:var(--brown)}
+.service-card--premium .card-link{color:var(--brown)}
+.price-box{background:var(--off-white);border:1px solid var(--light);border-top:1px solid var(--light);box-shadow:none;border-radius:4px}
+.price-box .row{color:var(--mid);border-bottom-color:var(--light)}
+.price-box .amt{color:var(--brown)}
+.split-photo img{border:none;box-shadow:none;border-radius:4px}
+.cta-band{background:var(--brown);border-top:none;padding-top:3.5rem;padding-bottom:3.5rem}
+.cta-band .btn-primary{background:var(--accent);color:var(--brown)}
+.about{background:var(--white)!important;color:var(--brown)}
+.about .section-label{color:var(--mid)}
+@media(max-width:900px){.page-hero{padding-top:6.5rem;padding-bottom:1.8rem}}
+.about .section-title{color:var(--brown)}
+.about-body{color:var(--mid);font-size:.95rem}
+.stat-num{color:var(--brown)}
+.stat-label{color:var(--mid)}
