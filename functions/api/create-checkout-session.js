@@ -95,7 +95,7 @@ export async function onRequestPost(context) {
       : charge.serviceName + ' paid in full at the estimate shown; final price confirmed before work begins.');
   params.set('metadata[payment_choice]', charge.paymentChoice);
   params.set('metadata[service]', charge.serviceName);
-  params.set('metadata[vehicle_type]', charge.vehicle === 'truck' ? 'Truck / SUV' : 'Car / Sedan');
+  params.set('metadata[vehicle_type]', charge.vehicle === 'truck' ? 'Truck / SUV / Van' : 'Car / Sedan');
   params.set('metadata[vehicle]', meta(booking.vehicleDesc));
   params.set('metadata[customer_name]', meta(charge.name));
   params.set('metadata[phone]', meta(input.customer && input.customer.phone));

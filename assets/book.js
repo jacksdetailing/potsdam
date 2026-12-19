@@ -61,7 +61,7 @@ function renderCaption(){
     }).join('');
   } else {
     caption.innerHTML = state.vehicle === 'truck'
-      ? 'Truck / SUV selected. Choose a service to see your estimate.'
+      ? 'Truck / SUV / Van selected. Choose a service to see your estimate.'
       : 'Car / sedan selected. Choose a service to see your estimate.';
     callouts.innerHTML = '';
   }
@@ -69,7 +69,7 @@ function renderCaption(){
 
 function renderSummary(){
   var rows = '';
-  rows += '<div class="row"><span>' + (state.vehicle==='truck'?'Truck / SUV':'Car / Sedan') + '</span><span class="amt">' +
+  rows += '<div class="row"><span>' + (state.vehicle==='truck'?'Truck / SUV / Van':'Car / Sedan') + '</span><span class="amt">' +
           (state.service ? (SERVICES[state.service].from?'from ':'') + money(servicePrice()) : '—') + '</span></div>';
   rows += '<div class="row"><span>' + (state.service ? SERVICES[state.service].name : 'Service not chosen yet') + '</span><span class="amt"></span></div>';
   if(state.glass) rows += '<div class="row"><span>+ Glass Coating</span><span class="amt">' + money(ADDONS.glass.price) + '</span></div>';
@@ -160,7 +160,7 @@ function prettyDate(iso){
 }
 function renderReview(){
   var rows = [
-    ['Vehicle', (state.vehicle==='truck'?'Truck / SUV':'Car / Sedan') + ' — ' + fieldValue('bkVehicle'), 1],
+    ['Vehicle', (state.vehicle==='truck'?'Truck / SUV / Van':'Car / Sedan') + ' — ' + fieldValue('bkVehicle'), 1],
     ['Service', SERVICES[state.service].name, 2],
     ['Add-ons', [state.glass?'Glass Coating':null,
                  state.stain?'Stain Removal ('+state.stainAreas+(state.stainAreas>1?' areas':' area')+')':null,
@@ -222,7 +222,7 @@ function submit(){
     'Customer name': fieldValue('bkName'),
     'Phone': fieldValue('bkPhone'),
     'Email': fieldValue('bkEmail'),
-    'Vehicle type': state.vehicle === 'truck' ? 'Truck / SUV' : 'Car / Sedan',
+    'Vehicle type': state.vehicle === 'truck' ? 'Truck / SUV / Van' : 'Car / Sedan',
     'Vehicle': fieldValue('bkVehicle'),
     'Service': SERVICES[state.service].name,
     'Add-ons': [state.glass?'Glass Coating (+$100)':null,
