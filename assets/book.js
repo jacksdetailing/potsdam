@@ -1,5 +1,14 @@
 (function(){
 'use strict';
+/* ── Stripe go-live switch ──────────────────────────────────────────────
+   PAYMENTS_ENABLED = false: estimate-only booking (no payment choice,
+   no Stripe Checkout call; booking request emailed as before).
+   When Stripe is live (live secret key set in Cloudflare Pages env
+   STRIPE_SECRET_KEY), flip this ONE line to true and bump the asset
+   version query in the HTML — deposit/full choice, checkout redirect
+   and payment email fields all come back. Checkout function is
+   functions/api/create-checkout-session.js (unchanged). */
+var PAYMENTS_ENABLED = false;
 /* Web3Forms public access key — submissions are delivered to the Jack's Detailing LLC booking inbox. */
 var WEB3FORMS_ACCESS_KEY = 'bce4e5fc-6a74-4d88-89c8-7cbec038da0c';
 /* Second public access key — copy of each submission to productions@jdmeyersjr.com. */
@@ -23,7 +32,7 @@ var ADDONS = {
   glass: { name:'Glass Coating', price:100 },
   stain: { name:'Stain Removal', price:40 }
 };
-var STEP_NAMES = ['Service','Your Details','Review & Pay'];
+var STEP_NAMES = ['Service','Your Details', PAYMENTS_ENABLED ? 'Review & Pay' : 'Review'];
 
 var state = {
   step: 1, vehicle: 'car', service: null,
@@ -88,6 +97,7 @@ function renderSummary(){
 function totalDollars(){ return state.service ? servicePrice() + addonsTotal() : 0; }
 function paymentAmount(){ return state.payment === 'deposit' ? Math.min(50, totalDollars()) : totalDollars(); }
 function renderPayment(){
+  if(!PAYMENTS_ENABLED) return;
   var total = totalDollars();
   var depAmt = $('#bkPayDepositAmt'), fullAmt = $('#bkPayFullAmt');
   if(!depAmt || !fullAmt) return;
@@ -117,7 +127,8 @@ function showStep(n, fromBack, isInit){
   $('#bkStepLabel').innerHTML = 'Step <strong>' + n + ' of 3</strong> · ' + STEP_NAMES[n-1];
   $('#bkBack').style.visibility = n === 1 ? 'hidden' : 'visible';
   $('#bkNext').innerHTML = n === 3
-    ? '<span class="bk-spinner" aria-hidden="true"></span>Send Request &amp; Continue to Payment'
+    ? '<span class="bk-spinner" aria-hidden="true"></span>' +
+      (PAYMENTS_ENABLED ? 'Send Request &amp; Continue to Payment' : 'Send Booking Request')
     : 'Continue <span aria-hidden="true">→</span>';
   hideStepError();
   var heading = $('.bk-step.active h2');
@@ -168,13 +179,16 @@ function renderReview(){
     ['Preferred', prettyDate(fieldValue('bkDate')) + ' · ' + fieldValue('bkWindow'), 2],
     ['Location', state.location==='mobile' ? 'Mobile — ' + fieldValue('bkAddress')
                                            : 'At the shop — 6884 NY-56, Potsdam, NY 13676', 2],
-    ['Contact', fieldValue('bkName') + ' · ' + fieldValue('bkPhone') + ' · ' + fieldValue('bkEmail'), 2],
-    ['Payment', state.payment === 'deposit'
+    ['Contact', fieldValue('bkName') + ' · ' + fieldValue('bkPhone') + ' · ' + fieldValue('bkEmail'), 2]
+  ];
+  if(PAYMENTS_ENABLED){
+    rows.push(['Payment', state.payment === 'deposit'
         ? (totalDollars() <= 50 ? 'Pay ' + money(totalDollars()) + ' now (covers full estimate)'
                                 : '$50 deposit now, balance at appointment')
-        : 'Pay in full now — ' + estimateText(), 3],
-    ['Estimate', estimateText() + (state.mobile ? ' (mobile confirmed before booking)' : ''), null]
-  ];
+        : 'Pay in full now — ' + estimateText(), 3]);
+  }
+  rows.push(['Estimate', estimateText() + ' — final price confirmed before booking' +
+    (state.mobile ? ' (mobile price varies)' : ''), null]);
   if(fieldValue('bkNotes')) rows.push(['Notes', fieldValue('bkNotes'), 2]);
   $('#bkReview').innerHTML = rows.map(function(r){
     return '<div class="bk-review-row"><span class="k">' + r[0] + '</span><span class="v">' +
@@ -234,10 +248,13 @@ function submit(){
     'Service location': state.location === 'mobile' ? 'Mobile — ' + fieldValue('bkAddress')
                                                     : 'At the shop — 6884 NY-56, Potsdam, NY 13676',
     'Price estimate': estimateText(),
-    'Payment choice': state.payment === 'deposit' ? 'Deposit' : 'Pay in full',
-    'Payment amount due now': money(paymentAmount()) + (state.payment === 'full' && SERVICES[state.service].from ? ' (starting price)' : ''),
     'Notes / vehicle condition': fieldValue('bkNotes') || '—'
   };
+  if(PAYMENTS_ENABLED){
+    payload['Payment choice'] = state.payment === 'deposit' ? 'Deposit' : 'Pay in full';
+    payload['Payment amount due now'] = money(paymentAmount()) +
+      (state.payment === 'full' && SERVICES[state.service].from ? ' (starting price)' : '');
+  }
 
   function postToWeb3Forms(accessKey){
     var body = {};
@@ -260,6 +277,12 @@ function submit(){
   postToWeb3Forms(WEB3FORMS_ACCESS_KEY)
     .then(function(data){
       if(!(data && data.success)) throw new Error('submit failed');
+      if(!PAYMENTS_ENABLED){
+        showReceived('Thanks — your booking request is in. Jack\u2019s Detailing LLC will confirm your ' +
+          'appointment and final price by phone, text or email. Need us sooner? Call or text ' +
+          '<a href="tel:+13158540331">315-854-0331</a>.');
+        return;
+      }
       /* Booking request is in. Now start Stripe Checkout; if payments
          aren't configured yet or Stripe errors, keep the booking and
          say plainly that no payment was taken. */
@@ -387,6 +410,10 @@ if(paid === 'success' || paid === 'cancelled'){
   banner.scrollIntoView({behavior:'smooth', block:'center'});
 }
 
+if(PAYMENTS_ENABLED){
+  var payFs = $('#bkPayFieldset'); if(payFs) payFs.hidden = false;
+  var revH = $('#bkReviewHeading'); if(revH) revH.textContent = 'Review & Pay';
+}
 render();
 showStep(1, false, true);
 })();
