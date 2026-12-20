@@ -27,7 +27,7 @@ var WEB3FORMS_JACK_ACCESS_KEY = '';
    empty = disabled, no submit attempted. When active this becomes
    the primary business copy alongside productions@; internal Gmail
    primary stays until JD says drop it. */
-var WEB3FORMS_ADMIN_ACCESS_KEY = '';
+var WEB3FORMS_ADMIN_ACCESS_KEY = '02f46104-ba0f-4fbb-a36a-082988b88ef9';
 
 var SERVICES = {
   full:     { name:'Full Detail',      car:200, truck:250, from:false,
