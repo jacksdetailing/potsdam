@@ -30,8 +30,8 @@ var SERVICES = {
               caption:'<strong>Interior Only</strong> — the cabin gets the full treatment: seats, carpets, dash and glass.',
               callouts:['Seats & carpets','Dash & console','Interior glass','Vacuum & wipe-down'] },
   exterior: { name:'Exterior Only',    car:50,  truck:75,  from:false,
-              caption:'<strong>Exterior Only</strong> — hand wash, dry and exterior wipe-down for a clean shine.',
-              callouts:['Hand wash','Hand dry','Exterior wipe-down'] },
+              caption:'<strong>Exterior Only</strong> — hand wash, dry and exterior sealant for a clean shine.',
+              callouts:['Hand wash','Hand dry','Exterior sealant'] },
   ceramic:  { name:'Ceramic Coating',  car:500, truck:600, from:true,
               caption:'<strong>Ceramic Coating</strong> — long-lasting protective layer over the paint. Paint correction included.',
               callouts:['Paint correction included','Protective coating','Water beading','Deep gloss'] }
