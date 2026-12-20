@@ -13,20 +13,13 @@ var PAYMENTS_ENABLED = false;
 var WEB3FORMS_ACCESS_KEY = 'bce4e5fc-6a74-4d88-89c8-7cbec038da0c';
 /* Second public access key — copy of each submission to productions@jdmeyersjr.com. */
 var WEB3FORMS_COPY_ACCESS_KEY = 'be1dfd64-6002-4595-94b7-a8a01b20f969';
-/* Third copy — Jack's public email jkessler059@gmail.com.
-   PENDING: Web3Forms emails a new form's access key to the recipient
-   address, so Jack must create/verify a form for jkessler059@gmail.com
-   at web3forms.com and provide the key. Paste it between the quotes
-   below (one-line change + asset version bump) and the third copy
-   activates automatically; empty = disabled, no submit attempted. */
+/* Optional extra copy — Jack's personal Gmail (address not published).
+   Paused by JD Dec 19, 2026; empty = disabled, no submit attempted.
+   Paste a Web3Forms access key for that recipient to activate. */
 var WEB3FORMS_JACK_ACCESS_KEY = '';
-/* Workspace copy — admin@jacksdetailingllc.com (verified linked email
-   in Web3Forms Dec 20, 2026). PENDING: create a Web3Forms form with
-   recipient admin@jacksdetailingllc.com in the dashboard and paste
-   its access key below (one-line change + asset version bump);
-   empty = disabled, no submit attempted. When active this becomes
-   the primary business copy alongside productions@; internal Gmail
-   primary stays until JD says drop it. */
+/* Business copy — admin@jacksdetailingllc.com, the public business
+   email (Web3Forms form created + test-verified Dec 20, 2026).
+   Booking recipients: internal primary + productions@ + admin@. */
 var WEB3FORMS_ADMIN_ACCESS_KEY = '02f46104-ba0f-4fbb-a36a-082988b88ef9';
 
 var SERVICES = {
@@ -427,7 +420,7 @@ function submit(){
     })
     .catch(function(){
       btn.disabled = false; btn.classList.remove('loading');
-      showStepError('Sorry — your request didn\u2019t go through. Please call or text us at 315-854-0331, or email jkessler059@gmail.com and we\u2019ll get you booked.');
+      showStepError('Sorry — your request didn\u2019t go through. Please call or text us at 315-854-0331, or email admin@jacksdetailingllc.com and we\u2019ll get you booked.');
     });
 }
 
