@@ -20,6 +20,14 @@ var WEB3FORMS_COPY_ACCESS_KEY = 'be1dfd64-6002-4595-94b7-a8a01b20f969';
    below (one-line change + asset version bump) and the third copy
    activates automatically; empty = disabled, no submit attempted. */
 var WEB3FORMS_JACK_ACCESS_KEY = '';
+/* Workspace copy — admin@jacksdetailingllc.com (verified linked email
+   in Web3Forms Dec 20, 2026). PENDING: create a Web3Forms form with
+   recipient admin@jacksdetailingllc.com in the dashboard and paste
+   its access key below (one-line change + asset version bump);
+   empty = disabled, no submit attempted. When active this becomes
+   the primary business copy alongside productions@; internal Gmail
+   primary stays until JD says drop it. */
+var WEB3FORMS_ADMIN_ACCESS_KEY = '';
 
 var SERVICES = {
   full:     { name:'Full Detail',      car:200, truck:250, from:false,
@@ -368,6 +376,9 @@ function submit(){
   postToWeb3Forms(WEB3FORMS_COPY_ACCESS_KEY).catch(function(){});
   if(WEB3FORMS_JACK_ACCESS_KEY){
     postToWeb3Forms(WEB3FORMS_JACK_ACCESS_KEY).catch(function(){});
+  }
+  if(WEB3FORMS_ADMIN_ACCESS_KEY){
+    postToWeb3Forms(WEB3FORMS_ADMIN_ACCESS_KEY).catch(function(){});
   }
   function showReceived(paymentNote){
     form.style.display = 'none';
