@@ -120,6 +120,91 @@ function renderPayment(){
 }
 function render(){ renderCaption(); renderSummary(); renderPayment(); }
 
+
+/* ── Signable service agreement ── */
+var AGREEMENT_VERSION = '2026-12-20 (v1)';
+function agreementDateText(){
+  return new Date().toLocaleDateString('en-US',
+    { weekday:'long', month:'long', day:'numeric', year:'numeric' });
+}
+function initialInputs(){ return $$('.bk-initial-input'); }
+function validInitials(v){ return /^[A-Za-z]{2,4}$/.test(v.trim()); }
+function agreementState(){
+  var inputs = initialInputs();
+  var done = inputs.filter(function(i){ return validInitials(i.value); });
+  var values = done.map(function(i){ return i.value.trim().toUpperCase(); });
+  var mismatch = values.some(function(v){ return v !== values[0]; });
+  return {
+    total: inputs.length, done: done.length, mismatch: mismatch,
+    name: fieldValue('bkSignName'),
+    checked: document.getElementById('bkAgreeCheck').checked,
+    complete: done.length === inputs.length &&
+      fieldValue('bkSignName').length >= 2 &&
+      document.getElementById('bkAgreeCheck').checked
+  };
+}
+function renderAgreement(){
+  var st = agreementState();
+  initialInputs().forEach(function(i){
+    i.closest('.bk-agree-sec').classList.toggle('done', validInitials(i.value));
+  });
+  var count = $('#bkAgreeCount');
+  count.textContent = st.done + ' of ' + st.total + ' initialed';
+  count.classList.toggle('done', st.done === st.total);
+  var warn = $('#bkAgreeWarn');
+  if(st.mismatch){
+    warn.hidden = false;
+    warn.textContent = 'Heads up: the initials don\u2019t all match. If that\u2019s a typo, fix it before sending \u2014 you can still book either way.';
+  } else { warn.hidden = true; }
+  var status = $('#bkAgreeStatus');
+  if(st.complete){
+    status.textContent = 'Agreement signed \u2014 you\u2019re ready to send your booking request.';
+    status.classList.add('done');
+  } else {
+    var bits = [];
+    if(st.done < st.total) bits.push('initial all ' + st.total + ' sections (' + st.done + ' done)');
+    if(st.name.length < 2) bits.push('type your full legal name');
+    if(!st.checked) bits.push('check the agreement box');
+    status.textContent = 'To book, please ' + bits.join(', ') + '.';
+    status.classList.remove('done');
+  }
+  return st;
+}
+function validateAgreement(){
+  var st = renderAgreement();
+  if(st.complete) return true;
+  var firstBad = initialInputs().filter(function(i){ return !validInitials(i.value); })[0];
+  initialInputs().forEach(function(i){
+    i.closest('.bk-agree-sec').classList.toggle('missing', !validInitials(i.value));
+  });
+  document.getElementById('bkSignName').closest('.bk-field')
+    .classList.toggle('missing', st.name.length < 2);
+  document.querySelector('.bk-agree-check').classList.toggle('missing', !st.checked);
+  showStepError('Please sign the service agreement to book: initial every section, type your full legal name, and check the agreement box.');
+  var target = firstBad || (st.name.length < 2 ? document.getElementById('bkSignName')
+                                               : document.getElementById('bkAgreeCheck'));
+  if(target){
+    target.scrollIntoView({behavior:'smooth', block:'center'});
+    setTimeout(function(){ target.focus({preventScroll:true}); }, 350);
+  }
+  return false;
+}
+function agreementPayloadFields(){
+  var now = new Date();
+  return {
+    'Service agreement': 'Signed \u2014 Jack\u2019s Detailing LLC Service Agreement, version ' + AGREEMENT_VERSION,
+    'Agreement sections initialed': initialInputs().map(function(i){
+      return i.getAttribute('data-section') + '. ' + i.getAttribute('data-title') +
+        ': ' + i.value.trim().toUpperCase();
+    }).join('; '),
+    'Agreement signed name': fieldValue('bkSignName'),
+    'Agreement date': agreementDateText(),
+    'Agreement signed at': now.toLocaleString('en-US', { timeZone:'America/New_York' }) +
+      ' ET (' + now.toISOString() + ')',
+    'Agreement checkbox': 'I have read and agree \u2014 checked'
+  };
+}
+
 /* ── Steps ── */
 function showStep(n, fromBack, isInit){
   state.step = n;
@@ -222,8 +307,10 @@ function next(){
       return;
     }
     renderReview();
+    var signName = document.getElementById('bkSignName');
+    if(!signName.value.trim()){ signName.value = fieldValue('bkName'); renderAgreement(); }
   }
-  if(state.step === 3){ submit(); return; }
+  if(state.step === 3){ if(validateAgreement()) submit(); return; }
   showStep(state.step + 1);
 }
 
@@ -257,6 +344,8 @@ function submit(){
     'Price estimate': estimateText(),
     'Notes / vehicle condition': fieldValue('bkNotes') || '—'
   };
+  var agreeFields = agreementPayloadFields();
+  for(var ak in agreeFields) payload[ak] = agreeFields[ak];
   if(PAYMENTS_ENABLED){
     payload['Payment choice'] = state.payment === 'deposit' ? 'Deposit' : 'Pay in full';
     payload['Payment amount due now'] = money(paymentAmount()) +
@@ -426,6 +515,29 @@ if(PAYMENTS_ENABLED){
   var payFs = $('#bkPayFieldset'); if(payFs) payFs.hidden = false;
   var revH = $('#bkReviewHeading'); if(revH) revH.textContent = 'Review & Pay';
 }
+
+/* Agreement wiring */
+initialInputs().forEach(function(i){
+  i.addEventListener('input', function(){
+    i.value = i.value.replace(/[^A-Za-z]/g,'').toUpperCase();
+    i.closest('.bk-agree-sec').classList.remove('missing');
+    renderAgreement();
+  });
+});
+document.getElementById('bkSignName').addEventListener('input', function(){
+  this.closest('.bk-field').classList.remove('missing'); renderAgreement();
+});
+document.getElementById('bkAgreeCheck').addEventListener('change', function(){
+  document.querySelector('.bk-agree-check').classList.remove('missing'); renderAgreement();
+});
+$('#bkAgreeExpand').addEventListener('click', function(){
+  var sc = $('#bkAgreeScroll'), open = sc.classList.toggle('expanded');
+  this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  this.textContent = open ? 'Collapse agreement' : 'Expand agreement';
+});
+document.getElementById('bkSignDate').value = agreementDateText();
+renderAgreement();
+
 render();
 showStep(1, false, true);
 })();
