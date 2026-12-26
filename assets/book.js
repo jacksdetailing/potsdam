@@ -137,7 +137,7 @@ function renderCalendar(){
       ' data-date="'+dateKey(date)+'" role="radio" aria-checked="'+(selected?'true':'false')+'"'+
       ' aria-label="'+escapeHtml(aria)+'" tabindex="'+((selected || (!state.selectedDate && diff===0))?'0':'-1')+'"'+(past?' disabled':'')+'>'+
       '<span class="dow">'+dow+'</span><span class="dom">'+day+'</span>'+
-      (past?'':'<span class="price">'+(SERVICES[state.service].from?'from ':'')+money(price)+'</span>')+
+      (past?'':'<span class="price">'+(SERVICES[state.service].from?'<span class="from">from</span>':'')+'<span>'+money(price)+'</span></span>')+
       '</button>';
   }
   cal.innerHTML=html;

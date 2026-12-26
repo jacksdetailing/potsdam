@@ -246,3 +246,15 @@ html{scroll-behavior:smooth}
   .qb-segmented{grid-template-columns:1fr 1fr}
   .qb-segmented>label>span{font-size:.94rem}
 }
+
+.qb-day{min-width:0;overflow:hidden}
+.qb-day .price{display:flex;flex-direction:column;align-items:center;max-width:100%;line-height:1.05}
+.qb-day .price .from{font-size:.62rem;font-weight:500;color:var(--qb-muted)}
+.qb-day.selected .price .from{color:var(--accent)}
+@media(max-width:680px){
+  .qb-day .price{font-size:.72rem;letter-spacing:-.02em}
+  .qb-day .price .from{font-size:.56rem}
+}
+@media(max-width:390px){
+  .qb-day .price{font-size:.68rem}
+}
