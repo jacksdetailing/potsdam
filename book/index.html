@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=20261219k">
-<link rel="stylesheet" href="/assets/book.css?v=20261220a">
+<link rel="stylesheet" href="/assets/book.css?v=20261226a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutomotiveBusiness", "@id": "https://jacksdetailingllc.com/#business", "name": "Jack's Detailing LLC", "legalName": "Jack's Detailing LLC", "url": "https://jacksdetailingllc.com/", "logo": "https://jacksdetailingllc.com/assets/logo.svg", "description": "Professional car detailing in Potsdam Village, NY, serving the North Country. Full details, interior and exterior cleaning, ceramic coating, paint correction, and mobile detailing on request.", "foundingDate": "2023", "disambiguatingDescription": "Jack's Detailing LLC is a new, independently owned detailing business established in 2023 at 6884 NY-56, Potsdam, NY. It is not affiliated with Big North Auto Detailing, a previous detailing business at this address.", "priceRange": "$50-$600", "telephone": "+1-315-854-0331", "email": "admin@jacksdetailingllc.com", "address": {"@type": "PostalAddress", "streetAddress": "6884 NY-56", "addressLocality": "Potsdam", "addressRegion": "NY", "postalCode": "13676", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Potsdam, NY"}, {"@type": "Place", "name": "North Country, NY"}], "sameAs": ["https://www.instagram.com/jacksdetailing__/"], "makesOffer": [{"@type": "Offer", "priceCurrency": "USD", "price": "200", "itemOffered": {"@type": "Service", "name": "Full Detail", "description": "Complete interior and exterior detail for cars and sedans. Truck/SUV/Van $250.", "areaServed": {"@type": "City", "name": "Potsdam, NY"}}}, {"@type": "Offer", "priceCurrency": "USD", "price": "150", "itemOffered": {"@type": "Service", "name": "Interior Only Detailing", "description": "Full interior clean for cars and sedans. Truck/SUV/Van $185.", "areaServed": {"@type": "City", "name": "Potsdam, NY"}}}, {"@type": "Offer", "priceCurrency": "USD", "price": "50", "itemOffered": {"@type": "Service", "name": "Exterior Only Detailing", "description": "Hand wash, dry, and exterior sealant for cars and sedans. Truck/SUV/Van $75.", "areaServed": {"@type": "City", "name": "Potsdam, NY"}}}, {"@type": "Offer", "priceCurrency": "USD", "price": "500", "itemOffered": {"@type": "Service", "name": "Ceramic Coating", "description": "Long-lasting paint protection with paint correction included. Starting price for cars and sedans; truck/SUV/van from $600.", "areaServed": {"@type": "City", "name": "Potsdam, NY"}}}, {"@type": "Offer", "priceCurrency": "USD", "price": "100", "itemOffered": {"@type": "Service", "name": "Glass Coating", "description": "Hydrophobic coating on all glass, add-on.", "areaServed": {"@type": "City", "name": "Potsdam, NY"}}}, {"@type": "Offer", "priceCurrency": "USD", "price": "40", "itemOffered": {"@type": "Service", "name": "Stain Removal", "description": "Targeted stain treatment per area, add-on.", "areaServed": {"@type": "City", "name": "Potsdam, NY"}}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jacksdetailingllc.com/"}, {"@type": "ListItem", "position": 2, "name": "Book Car Detailing in Potsdam, NY", "item": "https://jacksdetailingllc.com/book/"}]}</script>
 </head>
@@ -41,109 +41,114 @@
     <li><a href="/reviews/">Reviews</a></li>
     <li><a href="/contact/">Contact</a></li>
     <li class="nav-phone-item"><a href="tel:+13158540331" class="nav-phone">315-854-0331</a></li>
-    <li><a href="/book/" class="nav-cta">Book Now</a></li>
+    <li><a href="#book" class="nav-cta">Book Now</a></li>
   </ul>
   <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
   <a href="/services/">Services</a><a href="/gallery/">Gallery</a><a href="/reviews/">Reviews</a><a href="/contact/">Contact</a>
   <a href="tel:+13158540331">Call / Text 315-854-0331</a>
-  <a href="/book/">Book Now</a>
+  <a href="#book">Book Now</a>
 </div>
 <main>
 
-<section class="page-hero bk-hero"><h1>Book Online</h1>
-<p class="lede">Pick a service, add your details, done. Prefer to talk? Call or text <a href="tel:+13158540331">315-854-0331</a>.</p></section>
+<section class="page-hero bk-hero"><h1>Book Now</h1>
+<p class="lede">Pick your service and date, add your details, done. Prefer to talk? Call or text <a href="tel:+13158540331">315-854-0331</a>.</p></section>
 
-<div class="bk-wrap">
-  <div class="bk-shell" id="bkShell">
-    <div class="bk-main">
-      <div class="bk-head">
-        <div class="bk-head-top"><span class="bk-head-brand">Jack's Detailing LLC</span><p class="bk-step-label" id="bkStepLabel">Step <strong>1 of 3</strong> · Service</p></div>
-        <div class="bk-progress" id="bkProgress" aria-hidden="true"><span></span><span></span><span></span></div>
-      </div>
-      <div class="bk-pay-banner" id="bkPayBanner" role="status" hidden></div>
-      <form id="bookingForm" novalidate>
-        <input type="checkbox" id="bkBotcheck" class="bk-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="bk-page-wrap">
+<section class="quick-book" id="book" aria-labelledby="quickBookTitle">
+  <div class="qb-head">
+    <div>
+      <p class="qb-eyebrow">Fast online booking</p>
+      <h2 id="quickBookTitle">Book Now</h2>
+      <p>Pick your service and date, add your details, done.</p>
+    </div>
+    <a class="qb-call" href="tel:+13158540331">Call / Text 315-854-0331</a>
+  </div>
 
-        <!-- Step 1: Vehicle + service + add-ons -->
-        <section class="bk-step active" data-step="1" aria-label="Step 1: Choose your service">
-          <h2>Pick Your Service</h2>
-          <h3 class="bk-q">1. Your vehicle</h3>
-          <div class="bk-opts">
-            <label class="bk-opt">
-              <input type="radio" name="vehicle" value="car" checked>
-              <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
-                <span class="bk-name">Car / Sedan</span>
-                <span class="bk-desc">Sedans, coupes, hatchbacks and small crossovers.</span>
-              </span>
-            </label>
-            <label class="bk-opt">
-              <input type="radio" name="vehicle" value="truck">
-              <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
-                <span class="bk-name">Truck / SUV / Van</span>
-                <span class="bk-desc">Pickups, SUVs, vans, and larger vehicles.</span>
-              </span>
-            </label>
+  <div class="bk-pay-banner" id="bkPayBanner" role="status" hidden></div>
+
+  <form id="bookingForm" novalidate>
+    <input type="checkbox" id="bkBotcheck" class="bk-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="qb-grid">
+      <div class="qb-main">
+        <fieldset class="qb-block">
+          <legend><span>1</span> Vehicle</legend>
+          <div class="qb-segmented" role="radiogroup" aria-label="Vehicle type">
+            <label><input type="radio" name="vehicleType" value="car" checked><span>Car / Sedan</span></label>
+            <label><input type="radio" name="vehicleType" value="truck"><span>Truck / SUV / Van</span></label>
           </div>
+        </fieldset>
 
-          <h3 class="bk-q">2. Your service</h3>
-          <div class="bk-opts">
-            <label class="bk-opt">
-              <input type="radio" name="service" value="full">
-              <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
-                <span class="bk-name">Full Detail</span>
-                <span class="bk-desc">Complete interior and exterior clean — the whole car, done right.</span>
-                <span class="bk-price bk-price-amt" data-service="full">$200</span>
+        <fieldset class="qb-block">
+          <legend><span>2</span> Service</legend>
+          <div class="qb-services">
+            <label class="qb-service">
+              <input type="radio" name="service" value="full" checked>
+              <span class="qb-service-card">
+                <span class="qb-service-top"><strong>Full Detail</strong><b class="bk-price-amt" data-service="full">$200</b></span>
+                <span>Complete interior + exterior, top to bottom.</span>
               </span>
             </label>
-            <label class="bk-opt">
+            <label class="qb-service">
               <input type="radio" name="service" value="interior">
-              <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
-                <span class="bk-name">Interior Only</span>
-                <span class="bk-desc">Seats, carpets, dash, console and interior glass, deep cleaned.</span>
-                <span class="bk-price bk-price-amt" data-service="interior">$150</span>
+              <span class="qb-service-card">
+                <span class="qb-service-top"><strong>Interior Only</strong><b class="bk-price-amt" data-service="interior">$150</b></span>
+                <span>Seats, carpets, dash, doors — the whole inside.</span>
               </span>
             </label>
-            <label class="bk-opt">
+            <label class="qb-service">
               <input type="radio" name="service" value="exterior">
-              <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
-                <span class="bk-name">Exterior Only</span>
-                <span class="bk-desc">Hand wash, hand dry and exterior sealant for a clean shine.</span>
-                <span class="bk-price bk-price-amt" data-service="exterior">$50</span>
+              <span class="qb-service-card">
+                <span class="qb-service-top"><strong>Exterior Only</strong><b class="bk-price-amt" data-service="exterior">$50</b></span>
+                <span>Hand wash, dry, and exterior sealant.</span>
               </span>
             </label>
-            <label class="bk-opt">
+            <label class="qb-service">
               <input type="radio" name="service" value="ceramic">
-              <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
-                <span class="bk-name">Ceramic Coating</span>
-                <span class="bk-desc">Long-lasting protective coating with deep gloss and water beading.</span>
-                <span class="bk-price bk-price-amt" data-service="ceramic">from $500</span>
+              <span class="qb-service-card">
+                <span class="qb-service-top"><strong>Ceramic Coating</strong><b class="bk-price-amt" data-service="ceramic">from $500</b></span>
+                <span>Long-lasting paint protection, paint correction included.</span>
               </span>
             </label>
           </div>
+        </fieldset>
 
-          <h3 class="bk-q">3. Add-ons <span>(optional)</span></h3>
-          <div class="bk-opts one">
-            <label class="bk-opt">
+        <section class="qb-block qb-calendar-block" aria-labelledby="bkCalendarTitle">
+          <div class="qb-calendar-head">
+            <h3 id="bkCalendarTitle"><span>3</span> Pick a date</h3>
+            <div class="qb-month-nav">
+              <button type="button" id="bkPrevMonth" aria-label="Previous month">‹</button>
+              <strong id="bkMonthLabel" aria-live="polite"></strong>
+              <button type="button" id="bkNextMonth" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="qb-legend">
+            <span><i class="qb-dot asap"></i>ASAP pricing +20% — today through the next 3 days</span>
+            <span><i class="qb-dot standard"></i>Standard pricing after that</span>
+          </div>
+          <div class="qb-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <div class="qb-calendar" id="bkCalendar" role="radiogroup" aria-label="Preferred booking date and price"></div>
+          <p class="qb-note">Prices update with your vehicle, service, and add-ons. This is your preferred date — Jack&rsquo;s Detailing LLC confirms the appointment and final price.</p>
+          <p class="qb-field-error" id="bkDateError" hidden>Please pick a date.</p>
+        </section>
+
+        <fieldset class="qb-block">
+          <legend><span>4</span> Add-ons <small>(optional)</small></legend>
+          <div class="qb-addons">
+            <label class="qb-addon">
               <input type="checkbox" id="addonGlass">
-              <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
-                <span class="bk-name">Glass Coating</span>
-                <span class="bk-desc">Hydrophobic coating on all glass — rain beads and rolls right off.</span>
-                <span class="bk-price">+$100</span>
-              </span>
+              <span><strong>Glass Coating</strong><small>Hydrophobic coating on all glass — rain beads and rolls right off.</small></span>
+              <b>+$100</b>
             </label>
-            <div>
-              <label class="bk-opt">
+            <div class="qb-addon-wrap">
+              <label class="qb-addon">
                 <input type="checkbox" id="addonStain">
-                <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
-                  <span class="bk-name">Stain Removal</span>
-                  <span class="bk-desc">Targeted treatment for stained seats, carpets or headliner.</span>
-                  <span class="bk-price">+$40 <small>/ area</small></span>
-                </span>
+                <span><strong>Stain Removal</strong><small>Targeted treatment for stained seats, carpets or headliner.</small></span>
+                <b>+$40 <small>/ area</small></b>
               </label>
               <div class="bk-areas" id="stainAreasRow">
-                <span class="bk-areas-label" id="areasLabel">How many areas?</span>
+                <span id="areasLabel">How many areas?</span>
                 <span class="bk-stepper">
                   <button type="button" id="areasMinus" aria-label="Fewer areas">−</button>
                   <output id="areasOut" aria-labelledby="areasLabel">1</output>
@@ -151,235 +156,114 @@
                 </span>
               </div>
             </div>
-            <label class="bk-opt">
-              <input type="checkbox" id="addonMobile">
-              <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
-                <span class="bk-name">Mobile Service</span>
-                <span class="bk-desc">We come to you, on request within the North Country. Pricing varies and is confirmed before booking.</span>
-                <span class="bk-price">Varies</span>
-              </span>
-            </label>
           </div>
-        </section>
+        </fieldset>
+      </div>
 
-        <!-- Step 4: Details -->
-        <section class="bk-step" data-step="2" aria-label="Step 2: Your details">
-          <h2>Your Details</h2>
-          <p class="bk-sub">We'll confirm your exact appointment after you send this.</p>
-          <div class="bk-loc" role="radiogroup" aria-label="Service location">
-            <label class="bk-opt">
-              <input type="radio" name="location" value="shop" checked>
-              <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
-                <span class="bk-name">At the Shop</span>
-                <span class="bk-desc">6884 NY-56, Potsdam, NY 13676</span>
-              </span>
-            </label>
-            <label class="bk-opt">
-              <input type="radio" name="location" value="mobile">
-              <span class="bk-card"><span class="bk-check" aria-hidden="true">✓</span>
-                <span class="bk-name">Mobile — Come to Me</span>
-                <span class="bk-desc">On request in the North Country; price confirmed first.</span>
-              </span>
-            </label>
+      <aside class="qb-side" aria-labelledby="bkDetailsTitle">
+        <h3 id="bkDetailsTitle"><span>5</span> Your details</h3>
+        <div class="bk-fields">
+          <div class="bk-field full">
+            <label for="bkName">Your name</label>
+            <input id="bkName" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Smith">
+            <span class="bk-err">Please enter your name.</span>
           </div>
-          <div class="bk-fields">
-            <div class="bk-field">
-              <label for="bkName">Your name</label>
-              <input id="bkName" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Smith">
-              <span class="bk-err">Please enter your name.</span>
-            </div>
-            <div class="bk-field">
-              <label for="bkPhone">Phone</label>
-              <input id="bkPhone" name="phone" type="tel" autocomplete="tel" placeholder="(315) 555-0123">
-              <span class="bk-err">Please enter a valid phone number.</span>
-            </div>
-            <div class="bk-field">
-              <label for="bkEmail">Email</label>
-              <input id="bkEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
-              <span class="bk-err">Please enter a valid email address.</span>
-            </div>
-            <div class="bk-field">
-              <label for="bkVehicle">Vehicle year / make / model</label>
-              <input id="bkVehicle" name="vehicle" type="text" placeholder="e.g. 2021 Subaru Outback">
-              <span class="bk-err">Please tell us your vehicle.</span>
-            </div>
-            <div class="bk-field">
-              <label for="bkDate">Preferred date</label>
-              <input id="bkDate" name="date" type="date">
-              <span class="bk-err">Please pick a date from today onward.</span>
-            </div>
-            <div class="bk-field">
-              <label for="bkWindow">Preferred time</label>
-              <select id="bkWindow" name="window">
-                <option>Flexible</option>
-                <option>Morning</option>
-                <option>Afternoon</option>
-                <option>Evening</option>
-              </select>
-            </div>
-            <div class="bk-field full bk-mobile-addr" id="mobileAddrField">
-              <label for="bkAddress">Where should we come?</label>
-              <input id="bkAddress" name="address" type="text" autocomplete="street-address" placeholder="Street address, town">
-              <span class="bk-err">Please enter the address for mobile service.</span>
-            </div>
-            <div class="bk-field full">
-              <label for="bkNotes">Notes / vehicle condition <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
-              <textarea id="bkNotes" name="notes" placeholder="Pet hair, stains, salt buildup, anything we should know…"></textarea>
-            </div>
+          <div class="bk-field">
+            <label for="bkPhone">Phone</label>
+            <input id="bkPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(315) 555-0123">
+            <span class="bk-err">Please enter a valid phone number.</span>
           </div>
-        </section>
+          <div class="bk-field">
+            <label for="bkEmail">Email</label>
+            <input id="bkEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+            <span class="bk-err">Please enter a valid email address.</span>
+          </div>
+          <div class="bk-field full">
+            <label for="bkVehicle">Vehicle year / make / model</label>
+            <input id="bkVehicle" name="vehicle" type="text" autocomplete="off" placeholder="e.g. 2021 Subaru Outback">
+            <span class="bk-err">Please tell us your vehicle.</span>
+          </div>
+        </div>
 
-        <!-- Step 5: Review -->
-        <section class="bk-step" data-step="3" aria-label="Step 3: Review">
-          <h2 id="bkReviewHeading">Review</h2>
-          <div class="bk-review" id="bkReview"></div>
-          <fieldset class="bk-pay" id="bkPayFieldset" hidden>
-            <legend>How would you like to pay?</legend>
-            <div class="bk-opts">
-              <label class="bk-opt">
-                <input type="radio" name="payment" value="deposit" checked>
-                <span class="bk-card">
-                  <span class="bk-check" aria-hidden="true">✓</span>
-                  <span class="bk-name" id="bkPayDepositName">Pay $50 Deposit Now</span>
-                  <span class="bk-desc" id="bkPayDepositDesc">Balance due at your appointment. Deposit is applied to your total.</span>
-                  <span class="bk-price" id="bkPayDepositAmt">$50</span>
-                </span>
-              </label>
-              <label class="bk-opt">
-                <input type="radio" name="payment" value="full">
-                <span class="bk-card">
-                  <span class="bk-check" aria-hidden="true">✓</span>
-                  <span class="bk-name">Pay in Full Now</span>
-                  <span class="bk-desc">Pay the full estimate now — nothing due at your appointment unless the final price changes.</span>
-                  <span class="bk-price" id="bkPayFullAmt">—</span>
-                </span>
-              </label>
-            </div>
-            <p class="bk-note bk-pay-note">Secure payment by Stripe. Ceramic and mobile totals are estimates — any difference is confirmed before work begins.</p>
-          </fieldset>
-          <div class="bk-agree" id="bkAgreement">
-            <div class="bk-agree-head">
-              <div>
-                <h3>Service Agreement</h3>
-                <p>Please read and initial each section to book. <a href="/service-agreement/" target="_blank" rel="noopener">Open full agreement</a></p>
-              </div>
-              <span class="bk-agree-count" id="bkAgreeCount" aria-live="polite">0 of 13 initialed</span>
-            </div>
-            <div class="bk-agree-scroll" id="bkAgreeScroll" tabindex="0" aria-label="Jack's Detailing LLC Service Agreement, scrollable">
-              <p class="bk-agree-intro"><strong>Jack&rsquo;s Detailing LLC Service Agreement</strong> <span>Effective December 20, 2026 · Version 2026-12-20 (v1)</span></p>
-              <p>By initialing each section below, checking the agreement box, and booking, the customer agrees to the terms below with Jack&rsquo;s Detailing LLC (&ldquo;we,&rdquo; &ldquo;us&rdquo;). Submitting a booking is a request until we confirm the appointment and final price; this agreement applies to the booking and to any service we provide.</p>
-            <div class="bk-agree-sec" data-section="1">
-              <div class="bk-agree-sec-text"><h4>1. Services and Pricing</h4><p>We will perform the services selected at booking. Prices are estimates based on the vehicle size and condition described by the customer. If the vehicle&rsquo;s condition differs from the description, we will tell the customer the revised price before starting. Work will not begin on a revised price until the customer approves it. Prices do not include New York sales tax, which will be added where required.</p></div>
-              <label class="bk-initials"><span>Initials</span><input type="text" class="bk-initial-input" data-section="1" data-title="Services and Pricing" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB" aria-label="Your initials for section 1, Services and Pricing"></label>
-            </div>
-            <div class="bk-agree-sec" data-section="2">
-              <div class="bk-agree-sec-text"><h4>2. Vehicle Condition</h4><p>The customer confirms they own the vehicle or have the owner&rsquo;s permission to book. We will note the vehicle&rsquo;s condition and take photos before work begins. We are not responsible for damage that existed before service, including scratches, swirl marks, paint chips, failing clear coat, faded or oxidized paint, cracked trim, worn upholstery, and loose or aftermarket parts. Cleaning or polishing can reveal existing damage, and we are not responsible for damage found this way.</p></div>
-              <label class="bk-initials"><span>Initials</span><input type="text" class="bk-initial-input" data-section="2" data-title="Vehicle Condition" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB" aria-label="Your initials for section 2, Vehicle Condition"></label>
-            </div>
-            <div class="bk-agree-sec" data-section="3">
-              <div class="bk-agree-sec-text"><h4>3. Results</h4><p>We will work with reasonable care and skill. We do not guarantee the full removal of stains, odors, scratches, pet hair, water spots, or other imperfections. Results depend on the vehicle&rsquo;s age and condition.</p></div>
-              <label class="bk-initials"><span>Initials</span><input type="text" class="bk-initial-input" data-section="3" data-title="Results" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB" aria-label="Your initials for section 3, Results"></label>
-            </div>
-            <div class="bk-agree-sec" data-section="4">
-              <div class="bk-agree-sec-text"><h4>4. Personal Items</h4><p>The customer must remove valuables and personal items before service. We are not responsible for items left in the vehicle.</p></div>
-              <label class="bk-initials"><span>Initials</span><input type="text" class="bk-initial-input" data-section="4" data-title="Personal Items" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB" aria-label="Your initials for section 4, Personal Items"></label>
-            </div>
-            <div class="bk-agree-sec" data-section="5">
-              <div class="bk-agree-sec-text"><h4>5. Heavily Soiled Vehicles</h4><p>We may decline or stop work on a vehicle with biohazards, mold, bodily fluids, needles, or excessive filth. We may charge an additional cleaning fee for severe soiling, with the customer&rsquo;s approval.</p></div>
-              <label class="bk-initials"><span>Initials</span><input type="text" class="bk-initial-input" data-section="5" data-title="Heavily Soiled Vehicles" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB" aria-label="Your initials for section 5, Heavily Soiled Vehicles"></label>
-            </div>
-            <div class="bk-agree-sec" data-section="6">
-              <div class="bk-agree-sec-text"><h4>6. Liability</h4><p>We are responsible for damage to the vehicle caused by our negligence. Our liability is limited to the reasonable cost to repair the damage, up to the fair market value of the vehicle. We are not responsible for indirect or consequential losses, such as loss of use or rental costs. Nothing in this agreement limits liability that cannot be limited under New York law.</p></div>
-              <label class="bk-initials"><span>Initials</span><input type="text" class="bk-initial-input" data-section="6" data-title="Liability" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB" aria-label="Your initials for section 6, Liability"></label>
-            </div>
-            <div class="bk-agree-sec" data-section="7">
-              <div class="bk-agree-sec-text"><h4>7. Inspection at Pickup</h4><p>The customer should inspect the vehicle at pickup and report any concern before leaving. Concerns reported after the customer leaves must be sent in writing within 48 hours, with photos, so we can review them.</p></div>
-              <label class="bk-initials"><span>Initials</span><input type="text" class="bk-initial-input" data-section="7" data-title="Inspection at Pickup" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB" aria-label="Your initials for section 7, Inspection at Pickup"></label>
-            </div>
-            <div class="bk-agree-sec" data-section="8">
-              <div class="bk-agree-sec-text"><h4>8. Payment</h4><p>When online payment is offered at booking, the customer chooses to pay a $50 deposit or pay in full at booking; any amount paid at booking is applied to the total. Any remaining balance, including any difference between an estimate and the final price confirmed before work begins, is due before service begins. If online payment is not offered or is unavailable, payment in full is due before service begins. We accept the payment methods listed or confirmed at booking.</p></div>
-              <label class="bk-initials"><span>Initials</span><input type="text" class="bk-initial-input" data-section="8" data-title="Payment" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB" aria-label="Your initials for section 8, Payment"></label>
-            </div>
-            <div class="bk-agree-sec" data-section="9">
-              <div class="bk-agree-sec-text"><h4>9. Cancellations and No-Shows</h4><p>The customer must give at least 24 hours&rsquo; notice to cancel or reschedule. Amounts paid at booking are refundable only for cancellations made with at least 24 hours&rsquo; notice. They are not refundable for late cancellations or no-shows. We may cancel or reschedule because of weather, illness, or equipment problems, and in that case we will refund any payment or rebook at no charge.</p></div>
-              <label class="bk-initials"><span>Initials</span><input type="text" class="bk-initial-input" data-section="9" data-title="Cancellations and No-Shows" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB" aria-label="Your initials for section 9, Cancellations and No-Shows"></label>
-            </div>
-            <div class="bk-agree-sec" data-section="10">
-              <div class="bk-agree-sec-text"><h4>10. Late Pickup and Unclaimed Vehicles</h4><p>The customer must pick up the vehicle at the agreed time. We may charge a storage fee of $25 per day for up to 3 days after we notify the customer that service is complete. If the vehicle is still unclaimed after those 3 days, we may have it towed at the customer&rsquo;s expense. Unclaimed vehicles may also be subject to a lien under New York law.</p></div>
-              <label class="bk-initials"><span>Initials</span><input type="text" class="bk-initial-input" data-section="10" data-title="Late Pickup and Unclaimed Vehicles" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB" aria-label="Your initials for section 10, Late Pickup and Unclaimed Vehicles"></label>
-            </div>
-            <div class="bk-agree-sec" data-section="11">
-              <div class="bk-agree-sec-text"><h4>11. Photos</h4><p>We may take before and after photos of the vehicle for our records. We may use photos for marketing that do not show the license plate, VIN, or the customer&rsquo;s identity. The customer may opt out by telling us in writing.</p></div>
-              <label class="bk-initials"><span>Initials</span><input type="text" class="bk-initial-input" data-section="11" data-title="Photos" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB" aria-label="Your initials for section 11, Photos"></label>
-            </div>
-            <div class="bk-agree-sec" data-section="12">
-              <div class="bk-agree-sec-text"><h4>12. Governing Law</h4><p>This agreement is governed by the laws of the State of New York. Any dispute will be brought in the courts of St. Lawrence County, New York.</p></div>
-              <label class="bk-initials"><span>Initials</span><input type="text" class="bk-initial-input" data-section="12" data-title="Governing Law" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB" aria-label="Your initials for section 12, Governing Law"></label>
-            </div>
-            <div class="bk-agree-sec" data-section="13">
-              <div class="bk-agree-sec-text"><h4>13. Electronic Agreement</h4><p>The customer agrees that initialing each section, checking the agreement box, typing their name, and submitting the booking is a legally binding electronic signature under the New York Electronic Signatures and Records Act, and that we may keep a record of the initials, name, date, and time submitted.</p></div>
-              <label class="bk-initials"><span>Initials</span><input type="text" class="bk-initial-input" data-section="13" data-title="Electronic Agreement" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB" aria-label="Your initials for section 13, Electronic Agreement"></label>
-            </div>
-            </div>
-            <button type="button" class="bk-agree-expand" id="bkAgreeExpand" aria-expanded="false">Expand agreement</button>
-            <p class="bk-agree-warn" id="bkAgreeWarn" role="status" hidden></p>
-            <div class="bk-sign">
-              <div class="bk-field">
-                <label for="bkSignName">Type your full legal name (signature)</label>
-                <input id="bkSignName" type="text" autocomplete="name" placeholder="Your full name">
-              </div>
-              <div class="bk-field">
-                <label for="bkSignDate">Date</label>
-                <input id="bkSignDate" type="text" readonly aria-readonly="true">
-              </div>
-              <label class="bk-agree-check">
-                <input type="checkbox" id="bkAgreeCheck">
-                <span>I have read and agree to the Jack&rsquo;s Detailing LLC Service Agreement.</span>
-              </label>
-              <p class="bk-agree-status" id="bkAgreeStatus" aria-live="polite">Initial all 13 sections, type your name, and check the box to send your booking request.</p>
-            </div>
+        <fieldset class="qb-mini">
+          <legend>Preferred time</legend>
+          <div class="qb-chips">
+            <label><input type="radio" name="window" value="Flexible" checked><span>Flexible</span></label>
+            <label><input type="radio" name="window" value="Morning"><span>Morning</span></label>
+            <label><input type="radio" name="window" value="Afternoon"><span>Afternoon</span></label>
+            <label><input type="radio" name="window" value="Evening"><span>Evening</span></label>
           </div>
-          <p class="bk-note">This is a request, not a guaranteed slot — your total above is an estimate, and we'll confirm your appointment and final price by phone, text or email before booking. See also our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>
-        </section>
+        </fieldset>
+
+        <fieldset class="qb-mini">
+          <legend>Location</legend>
+          <div class="qb-segmented compact">
+            <label><input type="radio" name="location" value="shop" checked><span>At the Shop</span></label>
+            <label><input type="radio" name="location" value="mobile"><span>Mobile — Come to Me</span></label>
+          </div>
+          <p class="qb-location-note" id="bkLocationNote">6884 NY-56, Potsdam, NY 13676</p>
+          <div class="bk-field full bk-mobile-addr" id="mobileAddrField">
+            <label for="bkAddress">Where should we come?</label>
+            <input id="bkAddress" name="address" type="text" autocomplete="street-address" placeholder="Street address, town">
+            <span class="bk-err">Please enter the address for mobile service.</span>
+          </div>
+        </fieldset>
+
+        <details class="qb-notes">
+          <summary>Add a note <span>(optional)</span></summary>
+          <label class="sr-only" for="bkNotes">Notes / vehicle condition</label>
+          <textarea id="bkNotes" name="notes" placeholder="Pet hair, stains, salt buildup, anything we should know…"></textarea>
+        </details>
+
+        <fieldset class="bk-pay" id="bkPayFieldset" hidden>
+          <legend>How would you like to pay?</legend>
+          <div class="qb-segmented compact">
+            <label><input type="radio" name="payment" value="deposit" checked><span id="bkPayDepositName">Pay $50 Deposit Now</span></label>
+            <label><input type="radio" name="payment" value="full"><span>Pay in Full Now</span></label>
+          </div>
+          <p class="qb-note">Secure payment by Stripe. Any difference from the estimate is confirmed before work begins.</p>
+        </fieldset>
+
+        <div class="qb-terms" id="bkTermsBox">
+          <label class="qb-terms-check">
+            <input type="checkbox" id="bkAgreeCheck">
+            <span>I have read and agree to the terms.</span>
+          </label>
+          <p><a href="/service-agreement/" target="_blank" rel="noopener">Read the Service Agreement</a> · Includes 24-hour cancellation, payment before service, and $25/day late-pickup storage.</p>
+          <span class="bk-err" id="bkTermsError">Please check the box to agree to the terms.</span>
+        </div>
+
+        <div class="qb-summary" aria-label="Your booking summary">
+          <div id="bkSummary" aria-live="polite"></div>
+          <div class="qb-total"><span>Estimate</span><strong id="bkTotal" aria-live="polite">Pick a date</strong></div>
+        </div>
 
         <div class="bk-step-error" id="bkStepError" role="alert"></div>
-        <div class="bk-estimate" aria-label="Your booking summary">
-          <div class="bk-estimate-main">
-            
-            <p class="bk-caption" id="bkCaption" aria-live="polite">Car / sedan selected. Choose a service to see your estimate.</p>
-            <div class="bk-callouts" id="bkCallouts"></div>
-          </div>
-          <div class="bk-estimate-side">
-            <div class="bk-summary" id="bkSummary" aria-live="polite"></div>
-            <div class="bk-total"><span class="t-label">Estimate</span><span class="t-amt" id="bkTotal" aria-live="polite">—</span></div>
-          </div>
-          <p class="bk-side-note">Final price confirmed before booking. Questions? <a href="tel:+13158540331">315-854-0331</a></p>
-        </div>
-        <div class="bk-nav">
-          <button type="button" class="bk-btn back" id="bkBack" style="visibility:hidden">← Back</button>
-          <button type="submit" class="bk-btn next" id="bkNext">Continue <span aria-hidden="true">→</span></button>
-        </div>
-      </form>
-
-      <div class="bk-success" id="bkSuccess" role="status">
-        <div class="bk-checkring" aria-hidden="true">
-          <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35"/><path d="M26 41 L36 51 L55 30"/></svg>
-        </div>
-        <h2 id="bkSuccessTitle">Request <em>Received</em></h2>
-        <p id="bkSuccessMsg">Thanks — your booking request is in. Jack's Detailing LLC will confirm your appointment shortly. Need us sooner? Call or text <a href="tel:+13158540331">315-854-0331</a>.</p>
-        <a class="bk-btn back" href="/">Back to Home</a>
-      </div>
-      <noscript><p class="bk-note" style="margin-top:1.5rem">Online booking needs JavaScript — please call or text <a href="tel:+13158540331">315-854-0331</a> or email <a href="mailto:admin@jacksdetailingllc.com">admin@jacksdetailingllc.com</a> to book.</p></noscript>
+        <button type="submit" class="qb-submit" id="bkSubmit">
+          <span class="bk-spinner" aria-hidden="true"></span>
+          <span id="bkSubmitText">Send Booking Request</span>
+        </button>
+        <p class="qb-fineprint">Request only — not a guaranteed slot. We&rsquo;ll confirm your appointment and final price by phone, text or email. See <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>
+      </aside>
     </div>
+  </form>
 
+  <div class="bk-success" id="bkSuccess" role="status" hidden>
+    <div class="bk-checkring" aria-hidden="true">
+      <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35"/><path d="M26 41 L36 51 L55 30"/></svg>
+    </div>
+    <h3>Request Received</h3>
+    <p id="bkSuccessMsg">Thanks — your booking request is in. Jack&rsquo;s Detailing LLC will confirm your appointment shortly. Need us sooner? Call or text <a href="tel:+13158540331">315-854-0331</a>.</p>
   </div>
+  <noscript><p class="qb-note">Online booking needs JavaScript — please call or text <a href="tel:+13158540331">315-854-0331</a> or email <a href="mailto:admin@jacksdetailingllc.com">admin@jacksdetailingllc.com</a> to book.</p></noscript>
+</section>
 </div>
 
 </main>
 <footer>
   <div class="footer-brand"><img src="/assets/logo-cream.svg" alt="" width="135" height="28" loading="lazy"><span>Jack's Detailing LLC</span></div>
   <nav class="footer-nav" aria-label="Footer">
-    <a href="/services/">Services</a><a href="/gallery/">Gallery</a><a href="/reviews/">Reviews</a><a href="/contact/">Contact</a><a href="/book/">Book</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a>
+    <a href="/services/">Services</a><a href="/gallery/">Gallery</a><a href="/reviews/">Reviews</a><a href="/contact/">Contact</a><a href="#book">Book</a><a href="/terms/">Terms</a><a href="/service-agreement/">Service Agreement</a><a href="/privacy/">Privacy</a>
   </nav>
   <div class="footer-contact">
     <address>6884 NY-56, Potsdam, NY 13676</address>
@@ -388,6 +272,6 @@
   </div>
 </footer>
 <script src="/assets/site.js?v=20261219k" defer></script>
-<script src="/assets/book.js?v=20261220e" defer></script>
+<script src="/assets/book.js?v=20261226a" defer></script>
 </body>
 </html>

@@ -13,6 +13,8 @@ const MENU = {
 const GLASS_PRICE = 100;
 const STAIN_PRICE = 40;
 const DEPOSIT_CENTS = 5000;
+const ASAP_DAYS = 4; // today plus the next three calendar days
+const ASAP_MULTIPLIER = 1.20;
 const SITE = 'https://jacksdetailingllc.com';
 
 function json(body, status) {
@@ -26,8 +28,31 @@ function clean(value, max) {
   return String(value == null ? '' : value).trim().slice(0, max || 200);
 }
 
+function businessToday(now) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric'
+  }).formatToParts(now || new Date());
+  const values = {};
+  for (const part of parts) values[part.type] = Number(part.value);
+  return Date.UTC(values.year, values.month - 1, values.day);
+}
+
+function bookingDateUtc(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(clean(value, 10));
+  if (!match) return null;
+  const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
+  const utc = Date.UTC(year, month - 1, day);
+  const date = new Date(utc);
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
+    return null;
+  }
+  return utc;
+}
+
 // Returns { totalCents, chargeCents, serviceName } or throws {status,error}.
-function computeCharge(input) {
+// ASAP dates are priced here, not trusted from the client: within four
+// calendar days counting today, 20% above standard, rounded to nearest $5.
+function computeCharge(input, now) {
   const bad = (error) => { const e = new Error(error); e.status = 400; e.code = error; throw e; };
   if (!input || typeof input !== 'object') bad('invalid_request');
   const paymentChoice = input.paymentChoice;
@@ -51,13 +76,23 @@ function computeCharge(input) {
   if (name.length < 2) bad('invalid_name');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) bad('invalid_email');
 
-  const totalDollars = svc[vehicle] + (glass ? GLASS_PRICE : 0) + stainAreas * STAIN_PRICE;
+  const booking = (input.booking && typeof input.booking === 'object') ? input.booking : {};
+  const dateISO = clean(booking.dateISO, 10);
+  const bookingUtc = bookingDateUtc(dateISO);
+  if (bookingUtc == null) bad('invalid_booking_date');
+  const dayDiff = Math.round((bookingUtc - businessToday(now)) / 86400000);
+  if (dayDiff < 0 || dayDiff > 120) bad('invalid_booking_date');
+  const asap = dayDiff < ASAP_DAYS;
+
+  const standardDollars = svc[vehicle] + (glass ? GLASS_PRICE : 0) + stainAreas * STAIN_PRICE;
+  const totalDollars = asap ? Math.round((standardDollars * ASAP_MULTIPLIER) / 5) * 5 : standardDollars;
   const totalCents = totalDollars * 100;
   const chargeCents = paymentChoice === 'deposit'
     ? Math.min(DEPOSIT_CENTS, totalCents)
     : totalCents;
   return { paymentChoice, vehicle, service: input.service, serviceName: svc.name,
-           glass, stainAreas, name, email, totalCents, chargeCents };
+           glass, stainAreas, name, email, dateISO, dayDiff, asap,
+           standardDollars, totalDollars, totalCents, chargeCents };
 }
 
 export async function onRequestPost(context) {
@@ -91,7 +126,7 @@ export async function onRequestPost(context) {
   params.set('line_items[0][price_data][product_data][name]', lineName);
   params.set('line_items[0][price_data][product_data][description]',
     deposit
-      ? 'Deposit applied to your ' + charge.serviceName + ' total; balance due at appointment. Final price confirmed before work begins.'
+      ? 'Deposit applied to your ' + charge.serviceName + ' total; balance due before service begins. Final price confirmed before work begins.'
       : charge.serviceName + ' paid in full at the estimate shown; final price confirmed before work begins.');
   params.set('metadata[payment_choice]', charge.paymentChoice);
   params.set('metadata[service]', charge.serviceName);
@@ -103,6 +138,9 @@ export async function onRequestPost(context) {
   params.set('metadata[preferred_window]', meta(booking.window));
   params.set('metadata[location]', meta(booking.location));
   params.set('metadata[estimate_total_cents]', String(charge.totalCents));
+  params.set('metadata[preferred_date_iso]', charge.dateISO);
+  params.set('metadata[date_pricing]', charge.asap ? 'ASAP +20%' : 'Standard');
+  params.set('metadata[standard_estimate_cents]', String(charge.standardDollars * 100));
   params.set('metadata[addons]', meta([
     charge.glass ? 'Glass Coating' : null,
     charge.stainAreas ? 'Stain Removal x' + charge.stainAreas : null
