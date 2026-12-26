@@ -226,3 +226,23 @@ html{scroll-behavior:smooth}
   .qb-service-card{min-height:0}
   .nav-logo span{font-size:.9rem}
 }
+
+/* JD review fixes (2026-12-26): headings stay inside panels,
+   vehicle choices match, and each tap advances the flow. */
+.qb-block,.qb-side{scroll-margin-top:76px}
+.qb-block{overflow:hidden}
+.qb-block>legend{
+  float:left;width:100%;padding:0;margin:0 0 .85rem;
+}
+.qb-block>legend+*{clear:both}
+.qb-segmented{grid-auto-rows:1fr;align-items:stretch}
+.qb-segmented>label{height:100%}
+.qb-segmented>label>span{height:100%;min-height:56px}
+@media(max-width:680px){
+  .qb-block,.qb-side{scroll-margin-top:64px}
+  .qb-segmented>label>span{min-height:58px;padding:.6rem .45rem}
+}
+@media(max-width:390px){
+  .qb-segmented{grid-template-columns:1fr 1fr}
+  .qb-segmented>label>span{font-size:.94rem}
+}

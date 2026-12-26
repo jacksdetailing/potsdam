@@ -142,12 +142,12 @@ function renderCalendar(){
   }
   cal.innerHTML=html;
   $$('.qb-day[data-date]',cal).forEach(function(btn){
-    btn.addEventListener('click',function(){ selectDate(parseDateKey(btn.getAttribute('data-date')),btn); });
+    btn.addEventListener('click',function(){ selectDate(parseDateKey(btn.getAttribute('data-date')),btn,true); });
     btn.addEventListener('keydown',function(e){ calendarKeydown(e,btn); });
   });
 }
 
-function selectDate(date,btn){
+function selectDate(date,btn,advance){
   state.selectedDate=date;
   $$('.qb-day[data-date]').forEach(function(b){
     var on=b.getAttribute('data-date')===dateKey(date);
@@ -159,6 +159,7 @@ function selectDate(date,btn){
   hideError();
   renderSummary();
   if(btn) btn.focus({preventScroll:true});
+  if(advance) advanceTo('qbAddonsBlock');
 }
 function calendarKeydown(e,btn){
   var delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
@@ -362,11 +363,21 @@ function submit(){
 }
 
 /* ── Wiring ── */
+function advanceTo(id){
+  var target=document.getElementById(id);
+  if(!target) return;
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.setTimeout(function(){
+    target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  },220);
+}
 $$('input[name="vehicleType"]').forEach(function(r){
   r.addEventListener('change',function(){ state.vehicle=r.value; renderAll(); });
+  r.addEventListener('click',function(){ advanceTo('qbServiceBlock'); });
 });
 $$('input[name="service"]').forEach(function(r){
   r.addEventListener('change',function(){ state.service=r.value; renderAll(); });
+  r.addEventListener('click',function(){ advanceTo('qbDateBlock'); });
 });
 $('#addonGlass').addEventListener('change',function(e){ state.glass=e.target.checked; renderAll(); });
 $('#addonStain').addEventListener('change',function(e){
@@ -448,15 +459,6 @@ if(paid==='success' || paid==='cancelled'){
   banner.innerHTML=paid==='success'
     ? '<strong>Payment received — thank you!</strong> Your booking request was sent and your payment is in. Jack’s Detailing LLC will confirm your exact appointment by phone, text or email. Questions? Call or text <a href="tel:+13158540331">315-854-0331</a>.'
     : '<strong>Payment not completed.</strong> No charge was made. If you already sent the booking request, it may still be with us — call or text <a href="tel:+13158540331">315-854-0331</a> to confirm, or complete the form below to book.';
-}
-
-/* Keep the homepage sticky Book Now button from covering booking. */
-var sticky=document.querySelector('.min-sticky-book');
-var bookingSection=document.getElementById('book');
-if(sticky && bookingSection && 'IntersectionObserver' in window){
-  new IntersectionObserver(function(entries){
-    sticky.classList.toggle('booking-in-view',entries[0].isIntersecting);
-  },{threshold:0.08}).observe(bookingSection);
 }
 
 renderAll();
