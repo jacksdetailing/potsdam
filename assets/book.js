@@ -379,9 +379,23 @@ $$('input[name="service"]').forEach(function(r){
   r.addEventListener('change',function(){ state.service=r.value; renderAll(); });
   r.addEventListener('click',function(){ advanceTo('qbDateBlock'); });
 });
-$('#addonGlass').addEventListener('change',function(e){ state.glass=e.target.checked; renderAll(); });
+$('#addonNone').addEventListener('change',function(e){
+  if(e.target.checked){
+    state.glass=false; state.stain=false;
+    $('#addonGlass').checked=false; $('#addonStain').checked=false;
+    $('#stainAreasRow').classList.remove('show');
+    renderAll();
+    advanceTo('qbDetailsBlock');
+  }
+});
+$('#addonGlass').addEventListener('change',function(e){
+  state.glass=e.target.checked;
+  if(state.glass) $('#addonNone').checked=false;
+  renderAll();
+});
 $('#addonStain').addEventListener('change',function(e){
   state.stain=e.target.checked;
+  if(state.stain) $('#addonNone').checked=false;
   $('#stainAreasRow').classList.toggle('show',state.stain);
   renderAll();
 });
