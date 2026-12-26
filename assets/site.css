@@ -1252,3 +1252,6 @@ body>nav.scrolled{background:rgba(18,11,5,.88);-webkit-backdrop-filter:blur(14px
   .min-hero-video{display:none}
   .min-hero{background:#17100a url("video/jack-detailing-hero-poster.webp") center/cover no-repeat}
 }
+
+.home-page>nav .nav-cta{transition:opacity .25s ease,transform .25s ease,background .25s ease,color .25s ease}
+.home-page>nav:not(.scrolled) .nav-cta{opacity:0;pointer-events:none;transform:translateY(-4px)}

@@ -85,7 +85,11 @@
   var ticking = false;
   function update(){
     ticking = false;
-    if(nav) nav.classList.toggle('scrolled', window.scrollY > 24);
+    if(nav){
+      var hero=document.querySelector('.min-hero');
+      var threshold=hero ? Math.max(24, hero.offsetTop + hero.offsetHeight - 120) : 24;
+      nav.classList.toggle('scrolled', window.scrollY > threshold);
+    }
     if(reduced || !fineWide) return;
     var vh = window.innerHeight;
     pxItems.forEach(function(it){
