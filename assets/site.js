@@ -111,3 +111,28 @@
   window.addEventListener('resize', request, {passive: true});
   update();
 })();
+
+
+(function(){
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy-address]');
+    if(!btn) return;
+    var text=btn.getAttribute('data-copy-address');
+    var original=btn.innerHTML;
+    function done(){
+      btn.innerHTML='Copied';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.innerHTML=original; btn.classList.remove('copied'); },1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(err){}
+      ta.remove();
+    }
+  });
+})();

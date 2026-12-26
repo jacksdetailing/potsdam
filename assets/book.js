@@ -414,9 +414,12 @@ function setLocation(loc){
   state.location=loc;
   $$('input[name="location"]').forEach(function(r){ r.checked=r.value===loc; });
   $('#mobileAddrField').classList.toggle('show',loc==='mobile');
-  $('#bkLocationNote').textContent=loc==='mobile'
-    ? 'Mobile service on request in the North Country; price confirmed first.'
-    : '6884 NY-56, Potsdam, NY 13676';
+  var note=$('#bkLocationNote');
+  if(loc==='mobile'){
+    note.textContent='Mobile service on request in the North Country; price confirmed first.';
+  }else{
+    note.innerHTML='<a class="address-link" href="https://www.google.com/maps/search/?api=1&query=6884%20NY-56%2C%20Potsdam%2C%20NY%2013676" target="_blank" rel="noopener">6884 NY-56, Potsdam, NY 13676</a>';
+  }
   renderSummary();
 }
 $$('input[name="location"]').forEach(function(r){
