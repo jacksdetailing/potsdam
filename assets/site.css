@@ -1279,3 +1279,6 @@ h2 .address-link:hover{text-decoration:underline;text-decoration-color:var(--acc
   .location-map,.location-map iframe{min-height:320px}
   .location-actions .btn-primary,.location-actions .btn-secondary{flex:1;text-align:center;justify-content:center}
 }
+
+.prose a.btn-primary{color:var(--white)}
+.prose a.btn-primary:hover{color:var(--white)}
