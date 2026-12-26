@@ -4,15 +4,14 @@
    Homepage + /book/ share this one-screen flow. Vehicle/service are
    preselected to the common case, the calendar prices every date,
    and one terms checkbox replaces the old multi-step agreement.
-   ASAP rule (JD, 2026-12-26): preferred dates within four calendar
-   days, counting today as day one, are 20% above the standard
-   estimate, rounded to the nearest $5. Later dates are standard.
+   Calendar prices are shown as totals only, with no labels or
+   explanations for differences between dates.
    PAYMENTS_ENABLED stays false until live Stripe is verified; the
    staged deposit/pay-in-full choice returns by flipping this line. */
 var PAYMENTS_ENABLED = false;
-var ASAP_DAYS = 4;
-var ASAP_MULTIPLIER = 1.20;
-var AGREEMENT_VERSION = '2026-12-26 (v2)';
+var WINDOW_DAYS = 4;
+var PRICE_MULTIPLIER = 1.20;
+var AGREEMENT_VERSION = '2026-12-26 (v3)';
 
 /* Web3Forms public access keys. Booking recipients: internal primary
    + productions@ copy + admin@jacksdetailingllc.com copy. Jack's
@@ -81,7 +80,6 @@ function dayDiff(date){
   var b=new Date(date.getFullYear(),date.getMonth(),date.getDate());
   return Math.round((b-a)/86400000);
 }
-function isAsap(date){ var d=dayDiff(date); return d>=0 && d<ASAP_DAYS; }
 function prettyDate(date){
   return date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
 }
@@ -92,8 +90,8 @@ function shortDate(date){
 function servicePrice(){ return SERVICES[state.service][state.vehicle]; }
 function addonsTotal(){ return (state.glass?ADDONS.glass.price:0) + (state.stain?ADDONS.stain.price*state.stainAreas:0); }
 function standardTotal(){ return servicePrice() + addonsTotal(); }
-function asapTotal(){ return round5(standardTotal()*ASAP_MULTIPLIER); }
-function totalForDate(date){ return isAsap(date) ? asapTotal() : standardTotal(); }
+function adjustedTotal(){ return round5(standardTotal()*PRICE_MULTIPLIER); }
+function totalForDate(date){ var d=dayDiff(date); return d>=0 && d<WINDOW_DAYS ? adjustedTotal() : standardTotal(); }
 function selectedTotal(){ return state.selectedDate ? totalForDate(state.selectedDate) : null; }
 function estimateTextFor(total){
   if(total==null) return 'Pick a date';
@@ -131,17 +129,15 @@ function renderCalendar(){
     var date=new Date(year,month,day);
     var diff=dayDiff(date);
     var past=diff<0;
-    var asap=isAsap(date);
     var selected=state.selectedDate && dateKey(date)===dateKey(state.selectedDate);
     var price=totalForDate(date);
     var dow=date.toLocaleDateString('en-US',{weekday:'short'});
-    var aria=prettyDate(date)+', '+(SERVICES[state.service].from?'from ':'')+money(price)+(asap?', ASAP pricing, 20 percent above standard':', standard pricing');
-    html += '<button type="button" class="qb-day'+(asap?' asap':'')+(diff===0?' today':'')+(selected?' selected':'')+'"'+
+    var aria=prettyDate(date)+', '+(SERVICES[state.service].from?'from ':'')+money(price);
+    html += '<button type="button" class="qb-day'+(diff===0?' today':'')+(selected?' selected':'')+'"'+
       ' data-date="'+dateKey(date)+'" role="radio" aria-checked="'+(selected?'true':'false')+'"'+
       ' aria-label="'+escapeHtml(aria)+'" tabindex="'+((selected || (!state.selectedDate && diff===0))?'0':'-1')+'"'+(past?' disabled':'')+'>'+
       '<span class="dow">'+dow+'</span><span class="dom">'+day+'</span>'+
       (past?'':'<span class="price">'+(SERVICES[state.service].from?'from ':'')+money(price)+'</span>')+
-      (asap?'<span class="tag">ASAP +20%</span>':'')+
       '</button>';
   }
   cal.innerHTML=html;
@@ -188,14 +184,12 @@ function renderSummary(){
   if(state.stain) rows += '<div class="row"><span>+ Stain Removal ('+state.stainAreas+(state.stainAreas>1?' areas':' area')+')</span><span class="amt">'+money(ADDONS.stain.price*state.stainAreas)+'</span></div>';
   if(state.location==='mobile') rows += '<div class="row"><span>+ Mobile service</span><span class="amt">varies</span></div>';
   if(state.selectedDate){
-    var asap=isAsap(state.selectedDate);
-    rows += '<div class="row'+(asap?' asap':'')+'"><span>'+escapeHtml(shortDate(state.selectedDate))+' · '+escapeHtml(state.window)+'</span><span class="amt">'+(asap?'ASAP +20% included':'Standard pricing')+'</span></div>';
+    rows += '<div class="row"><span>Preferred date</span><span class="amt">'+escapeHtml(shortDate(state.selectedDate))+' · '+escapeHtml(state.window)+'</span></div>';
   }else{
-    rows += '<div class="row asap"><span>ASAP dates</span><span class="amt">'+(SERVICES[state.service].from?'from ':'')+money(asapTotal())+'</span></div>';
-    rows += '<div class="row"><span>Standard dates</span><span class="amt">'+(SERVICES[state.service].from?'from ':'')+money(standardTotal())+'</span></div>';
+    rows += '<div class="row"><span>Preferred date</span><span class="amt">Pick a date</span></div>';
   }
   $('#bkSummary').innerHTML=rows;
-  $('#bkTotal').textContent=estimateTextFor(selectedTotal());
+  $('#bkTotal').textContent=estimateTextFor(selectedTotal() == null ? standardTotal() : selectedTotal());
   renderPayment();
 }
 function renderPayment(){
@@ -251,7 +245,7 @@ function validate(){
   $('#bkTermsBox').classList.toggle('invalid',!termsOk);
   if(!termsOk && !firstBad) firstBad=document.getElementById('bkAgreeCheck');
   if(firstBad){
-    showError(!state.selectedDate ? 'Please pick a date to see your exact estimate.' : 'A couple of details need attention — check the highlighted fields.');
+    showError(!state.selectedDate ? 'Please pick a preferred date.' : 'A couple of details need attention — check the highlighted fields.');
     focusAndScroll(firstBad);
     return false;
   }
@@ -274,7 +268,6 @@ function submit(){
   if(btn.disabled) return;
   btn.disabled=true; btn.classList.add('loading'); hideError();
 
-  var asap=isAsap(state.selectedDate);
   var total=selectedTotal();
   var payload={
     access_key:WEB3FORMS_ACCESS_KEY,
@@ -297,9 +290,6 @@ function submit(){
     'Preferred date ISO':dateKey(state.selectedDate),
     'Preferred time window':state.window,
     'Service location':state.location==='mobile'?'Mobile — '+fieldValue('bkAddress'):'At the shop — 6884 NY-56, Potsdam, NY 13676',
-    'Standard estimate':(SERVICES[state.service].from?'from ':'')+money(standardTotal()),
-    'Date pricing':asap?'ASAP +20% (within 4 calendar days, rounded to nearest $5)':'Standard pricing',
-    'ASAP upcharge':asap?money(total-standardTotal()):'$0',
     'Price estimate':estimateTextFor(total),
     'Notes / vehicle condition':fieldValue('bkNotes') || '—'
   };
