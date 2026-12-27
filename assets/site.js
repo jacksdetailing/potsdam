@@ -136,3 +136,30 @@
     }
   });
 })();
+
+
+(function(){
+  function track(name,params){
+    try{
+      if(window.gtag) window.gtag('event',name,params||{});
+      else { window.dataLayer=window.dataLayer||[]; window.dataLayer.push(Object.assign({event:name},params||{})); }
+    }catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a');
+    if(a){
+      var href=a.getAttribute('href')||'';
+      var label=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,60);
+      if(href==='#book' || href==='/book/' || href.indexOf('/book/?')===0){
+        track('book_now_click',{link_text:label,link_url:href,page_path:window.location.pathname});
+      }else if(href.indexOf('sms:')===0){
+        track('text_click',{link_text:label,page_path:window.location.pathname});
+      }else if(a.classList.contains('address-link')){
+        track('address_click',{page_path:window.location.pathname});
+      }
+    }
+    if(e.target.closest('[data-copy-address]')){
+      track('copy_address',{page_path:window.location.pathname});
+    }
+  });
+})();

@@ -43,6 +43,19 @@ var state = {
 };
 
 var $ = function(s,r){ return (r||document).querySelector(s); };
+function track(name,params){
+  try{
+    var data=params||{};
+    data.page_path=window.location.pathname;
+    if(window.gtag) window.gtag('event',name,data);
+    else { window.dataLayer=window.dataLayer||[]; window.dataLayer.push(Object.assign({event:name},data)); }
+  }catch(e){}
+}
+function funnelParams(extra){
+  var base={vehicle:state.vehicle,service:state.service,service_name:SERVICES[state.service].name};
+  if(state.selectedDate) base.booking_date=dateKey(state.selectedDate);
+  return Object.assign(base,extra||{});
+}
 var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 function money(n){ return '$' + n.toLocaleString('en-US'); }
 function round5(n){ return Math.round(n/5)*5; }
@@ -158,6 +171,7 @@ function selectDate(date,btn,advance){
   $('#bkDateError').hidden=true;
   hideError();
   renderSummary();
+  track('booking_date_selected',funnelParams({estimate:selectedTotal(),currency:'USD',value:selectedTotal()}));
   if(btn) btn.focus({preventScroll:true});
   if(advance) advanceTo('qbAddonsBlock');
 }
@@ -325,8 +339,9 @@ function submit(){
   postToWeb3Forms(WEB3FORMS_ACCESS_KEY)
     .then(function(data){
       if(!(data && data.success)) throw new Error('submit failed');
+      track('booking_request_submitted',funnelParams({estimate:total,currency:'USD',value:total,location_type:state.location}));
       if(!PAYMENTS_ENABLED){
-        showReceived('Thanks — your booking request is in. Jack’s Detailing LLC will confirm your appointment and final price by phone, text or email. Need us sooner? Call or text <a href="tel:+13158540331">315-854-0331</a>.');
+        showReceived('Thanks — your booking request is in. Jack’s Detailing LLC will confirm your appointment and final price by text or email. Need us sooner? Text <a href="sms:+13158540331">315-854-0331</a>.');
         return;
       }
       return fetch('/api/create-checkout-session',{
@@ -352,12 +367,12 @@ function submit(){
           throw new Error('checkout unavailable');
         })
         .catch(function(){
-          showReceived('Thanks — your booking request is in, but online payment couldn’t be started, so <strong>no payment was taken</strong>. Jack’s Detailing LLC will confirm your appointment and payment shortly. Need us sooner? Call or text <a href="tel:+13158540331">315-854-0331</a>.');
+          showReceived('Thanks — your booking request is in, but online payment couldn’t be started, so <strong>no payment was taken</strong>. Jack’s Detailing LLC will confirm your appointment and payment shortly. Need us sooner? Text <a href="sms:+13158540331">315-854-0331</a>.');
         });
     })
     .catch(function(){
       btn.disabled=false; btn.classList.remove('loading');
-      showError('Sorry — your request didn’t go through. Please call or text us at 315-854-0331, or email admin@jacksdetailingllc.com and we’ll get you booked.');
+      showError('Sorry — your request didn’t go through. Please text us at 315-854-0331, or email admin@jacksdetailingllc.com and we’ll get you booked.');
       focusAndScroll($('#bkStepError'));
     });
 }
@@ -372,11 +387,11 @@ function advanceTo(id){
   },220);
 }
 $$('input[name="vehicleType"]').forEach(function(r){
-  r.addEventListener('change',function(){ state.vehicle=r.value; renderAll(); });
+  r.addEventListener('change',function(){ state.vehicle=r.value; renderAll(); track('booking_vehicle_selected',funnelParams()); });
   r.addEventListener('click',function(){ advanceTo('qbServiceBlock'); });
 });
 $$('input[name="service"]').forEach(function(r){
-  r.addEventListener('change',function(){ state.service=r.value; renderAll(); });
+  r.addEventListener('change',function(){ state.service=r.value; renderAll(); track('booking_service_selected',funnelParams()); });
   r.addEventListener('click',function(){ advanceTo('qbDateBlock'); });
 });
 $('#addonNone').addEventListener('change',function(e){
@@ -385,6 +400,7 @@ $('#addonNone').addEventListener('change',function(e){
     $('#addonGlass').checked=false; $('#addonStain').checked=false;
     $('#stainAreasRow').classList.remove('show');
     renderAll();
+    track('booking_no_addons_selected',funnelParams());
     advanceTo('qbDetailsBlock');
   }
 });
@@ -392,12 +408,14 @@ $('#addonGlass').addEventListener('change',function(e){
   state.glass=e.target.checked;
   if(state.glass) $('#addonNone').checked=false;
   renderAll();
+  if(state.glass) track('booking_addon_selected',funnelParams({addon:'glass_coating'}));
 });
 $('#addonStain').addEventListener('change',function(e){
   state.stain=e.target.checked;
   if(state.stain) $('#addonNone').checked=false;
   $('#stainAreasRow').classList.toggle('show',state.stain);
   renderAll();
+  if(state.stain) track('booking_addon_selected',funnelParams({addon:'stain_removal'}));
 });
 $('#areasMinus').addEventListener('click',function(){
   state.stainAreas=Math.max(1,state.stainAreas-1);
@@ -434,8 +452,12 @@ $('#bkPrevMonth').addEventListener('click',function(){
 $('#bkNextMonth').addEventListener('click',function(){
   if(state.monthOffset<2){ state.monthOffset++; renderCalendar(); }
 });
+var detailsStarted=false;
 ['bkName','bkPhone','bkEmail','bkVehicle','bkAddress'].forEach(function(id){
-  document.getElementById(id).addEventListener('input',function(){ setInvalid(id,false); });
+  document.getElementById(id).addEventListener('input',function(){
+    setInvalid(id,false);
+    if(!detailsStarted){ detailsStarted=true; track('booking_details_started',funnelParams()); }
+  });
 });
 document.getElementById('bkAgreeCheck').addEventListener('change',function(){
   $('#bkTermsBox').classList.remove('invalid');
@@ -474,8 +496,8 @@ if(paid==='success' || paid==='cancelled'){
   var banner=$('#bkPayBanner');
   banner.hidden=false;
   banner.innerHTML=paid==='success'
-    ? '<strong>Payment received — thank you!</strong> Your booking request was sent and your payment is in. Jack’s Detailing LLC will confirm your exact appointment by phone, text or email. Questions? Call or text <a href="tel:+13158540331">315-854-0331</a>.'
-    : '<strong>Payment not completed.</strong> No charge was made. If you already sent the booking request, it may still be with us — call or text <a href="tel:+13158540331">315-854-0331</a> to confirm, or complete the form below to book.';
+    ? '<strong>Payment received — thank you!</strong> Your booking request was sent and your payment is in. Jack’s Detailing LLC will confirm your exact appointment by text or email. Questions? Text <a href="sms:+13158540331">315-854-0331</a>.'
+    : '<strong>Payment not completed.</strong> No charge was made. If you already sent the booking request, it may still be with us — text <a href="sms:+13158540331">315-854-0331</a> to confirm, or complete the form below to book.';
 }
 
 renderAll();
