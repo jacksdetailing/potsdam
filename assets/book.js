@@ -11,7 +11,7 @@
 var PAYMENTS_ENABLED = false;
 var WINDOW_DAYS = 4;
 var PRICE_MULTIPLIER = 1.20;
-var AGREEMENT_VERSION = '2026-12-26 (v3)';
+var AGREEMENT_VERSION = '2026-12-26 (v4)';
 
 /* Web3Forms public access keys. Booking recipients: internal primary
    + productions@ copy + admin@jacksdetailingllc.com copy. Jack's
