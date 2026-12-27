@@ -256,10 +256,10 @@ function validate(){
 function agreementFields(){
   var now=new Date();
   return {
-    'Service agreement':'Accepted — Jack’s Detailing LLC Service Agreement, version '+AGREEMENT_VERSION,
-    'Agreement checkbox':'I have read and agree to the terms — checked',
-    'Agreement accepted by':fieldValue('bkName'),
-    'Agreement accepted at':now.toLocaleString('en-US',{timeZone:'America/New_York'})+' ET ('+now.toISOString()+')'
+    'Terms previewed':'Reviewed — Jack’s Detailing LLC Service Agreement, version '+AGREEMENT_VERSION+' (request stage; agreement confirmed with appointment/final price)',
+    'Terms checkbox':'I understand this is a booking request, and I’ve reviewed the terms — checked',
+    'Terms reviewed by':fieldValue('bkName'),
+    'Terms reviewed at':now.toLocaleString('en-US',{timeZone:'America/New_York'})+' ET ('+now.toISOString()+')'
   };
 }
 
