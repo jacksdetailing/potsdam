@@ -16,6 +16,7 @@ const DEPOSIT_CENTS = 5000;
 const WINDOW_DAYS = 4;
 const PRICE_MULTIPLIER = 1.20;
 const SITE = 'https://jacksdetailingllc.com';
+import { validatePromo } from '../_promo.js';
 
 function json(body, status) {
   return new Response(JSON.stringify(body), {
@@ -103,6 +104,23 @@ export async function onRequestPost(context) {
   try { charge = computeCharge(input); }
   catch (e) { return json({ error: e.code || 'invalid_request' }, e.status || 400); }
 
+  // Promo: re-validated server-side against the Ledger; any client-sent
+  // discount amount is ignored. Invalid code = no discount, never a block.
+  charge.promoCode = '';
+  charge.promoDiscountCents = 0;
+  const promoCode = clean(input.promoCode, 40);
+  if (promoCode) {
+    const promo = await validatePromo({ code: promoCode, total: charge.totalDollars, service: charge.service });
+    if (promo.valid) {
+      charge.promoCode = promo.code;
+      charge.promoDiscountCents = Math.round(promo.discount * 100);
+      const netCents = Math.max(0, charge.totalCents - charge.promoDiscountCents);
+      charge.chargeCents = charge.paymentChoice === 'deposit'
+        ? Math.min(DEPOSIT_CENTS, netCents)
+        : netCents;
+    }
+  }
+
   if (!env || !env.STRIPE_SECRET_KEY) {
     return json({ error: 'payments_not_configured' }, 503);
   }
@@ -136,6 +154,10 @@ export async function onRequestPost(context) {
   params.set('metadata[preferred_window]', meta(booking.window));
   params.set('metadata[location]', meta(booking.location));
   params.set('metadata[estimate_total_cents]', String(charge.totalCents));
+  if (charge.promoCode) {
+    params.set('metadata[promo_code]', charge.promoCode);
+    params.set('metadata[promo_discount_cents]', String(charge.promoDiscountCents));
+  }
   params.set('metadata[preferred_date_iso]', charge.dateISO);
   params.set('metadata[addons]', meta([
     charge.glass ? 'Glass Coating' : null,

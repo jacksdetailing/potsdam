@@ -39,7 +39,7 @@ var state = {
   vehicle:'car', service:'full',
   glass:false, stain:false, stainAreas:1,
   location:'shop', window:'Flexible', payment:'deposit',
-  selectedDate:null, monthOffset:0
+  selectedDate:null, monthOffset:0, promo:null
 };
 
 var $ = function(s,r){ return (r||document).querySelector(s); };
@@ -106,12 +106,21 @@ function standardTotal(){ return servicePrice() + addonsTotal(); }
 function adjustedTotal(){ return round5(standardTotal()*PRICE_MULTIPLIER); }
 function totalForDate(date){ var d=dayDiff(date); return d>=0 && d<WINDOW_DAYS ? adjustedTotal() : standardTotal(); }
 function selectedTotal(){ return state.selectedDate ? totalForDate(state.selectedDate) : null; }
+function promoDiscountFor(total){
+  if(!state.promo || total==null) return 0;
+  var d = state.promo.type==='Percent' ? Math.round(total*state.promo.amount)/100 : state.promo.amount;
+  return Math.min(Math.round(d*100)/100, total);
+}
+function discountedTotal(total){
+  if(total==null) return null;
+  return Math.max(0, Math.round((total-promoDiscountFor(total))*100)/100);
+}
 function estimateTextFor(total){
   if(total==null) return 'Pick a date';
   return (SERVICES[state.service].from?'from ':'') + money(total) + (state.location==='mobile'?' + mobile':'');
 }
 function paymentAmount(){
-  var total=selectedTotal() || standardTotal();
+  var total=discountedTotal(selectedTotal() || standardTotal());
   return state.payment==='deposit' ? Math.min(50,total) : total;
 }
 
@@ -203,13 +212,17 @@ function renderSummary(){
   }else{
     rows += '<div class="row"><span>Preferred date</span><span class="amt">Pick a date</span></div>';
   }
+  var baseTotal=selectedTotal() == null ? standardTotal() : selectedTotal();
+  if(state.promo && promoDiscountFor(baseTotal)>0){
+    rows += '<div class="row"><span>Promo '+escapeHtml(state.promo.code)+'</span><span class="amt">−'+money(promoDiscountFor(baseTotal))+'</span></div>';
+  }
   $('#bkSummary').innerHTML=rows;
-  $('#bkTotal').textContent=estimateTextFor(selectedTotal() == null ? standardTotal() : selectedTotal());
+  $('#bkTotal').textContent=estimateTextFor(discountedTotal(baseTotal));
   renderPayment();
 }
 function renderPayment(){
   if(!PAYMENTS_ENABLED) return;
-  var total=selectedTotal() || standardTotal();
+  var total=discountedTotal(selectedTotal() || standardTotal());
   var name=$('#bkPayDepositName');
   if(name) name.textContent = total<=50 ? 'Pay '+money(total)+' Now' : 'Pay $50 Deposit Now';
   $('#bkSubmitText').textContent = state.payment==='deposit'
@@ -283,7 +296,8 @@ function submit(){
   if(btn.disabled) return;
   btn.disabled=true; btn.classList.add('loading'); hideError();
 
-  var total=selectedTotal();
+  var baseTotal=selectedTotal();
+  var total=discountedTotal(baseTotal);
   var payload={
     access_key:WEB3FORMS_ACCESS_KEY,
     subject:'New booking request — '+SERVICES[state.service].name+' — '+fieldValue('bkName'),
@@ -306,6 +320,8 @@ function submit(){
     'Preferred time window':state.window,
     'Service location':state.location==='mobile'?'Mobile — '+fieldValue('bkAddress'):'At the shop — 6884 NY-56, Potsdam, NY 13676',
     'Price estimate':estimateTextFor(total),
+    'Promo code':state.promo ? state.promo.code : 'None',
+    'Promo discount':state.promo ? money(promoDiscountFor(baseTotal)) : '$0',
     'Notes / vehicle condition':fieldValue('bkNotes') || '—'
   };
   var agree=agreementFields();
@@ -349,6 +365,7 @@ function submit(){
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify({
           paymentChoice:state.payment,
+          promoCode:state.promo ? state.promo.code : '',
           vehicle:state.vehicle,
           service:state.service,
           addons:{glass:state.glass,stainAreas:state.stain?state.stainAreas:0},
@@ -462,6 +479,38 @@ var detailsStarted=false;
 document.getElementById('bkAgreeCheck').addEventListener('change',function(){
   $('#bkTermsBox').classList.remove('invalid');
 });
+var promoBtn=document.getElementById('bkPromoApply');
+if(promoBtn){
+  promoBtn.addEventListener('click',function(){
+    var input=document.getElementById('bkPromo');
+    var msg=document.getElementById('bkPromoMsg');
+    var code=input.value.trim().toUpperCase();
+    function show(text,ok){ msg.hidden=false; msg.textContent=text; msg.className='qb-promo-msg '+(ok?'ok':'err'); }
+    if(!code){ state.promo=null; renderSummary(); show('Enter a code first.',false); return; }
+    promoBtn.disabled=true;
+    fetch('/api/promo',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({code:code,total:selectedTotal() || standardTotal(),service:state.service})
+    }).then(function(res){ return res.json().catch(function(){ return {}; }); })
+      .then(function(data){
+        promoBtn.disabled=false;
+        if(data && data.valid){
+          state.promo={code:data.code,type:data.type,amount:data.amount};
+          renderSummary();
+          show('Promo applied: −'+money(promoDiscountFor(selectedTotal() || standardTotal()))+'.',true);
+          track('booking_promo_applied',funnelParams({promo_code:data.code}));
+        }else{
+          state.promo=null; renderSummary();
+          show((data && data.message) || 'That code isn’t valid.',false);
+        }
+      })
+      .catch(function(){
+        promoBtn.disabled=false; state.promo=null; renderSummary();
+        show('Promo codes are unavailable right now.',false);
+      });
+  });
+}
 form.addEventListener('submit',function(e){ e.preventDefault(); submit(); });
 
 /* Preselect from links such as /book/?service=interior&vehicle=truck. */
